@@ -1,187 +1,199 @@
 # RHDH Release next changelog
 
-Changes between Backstage 1.54.7 (RHDH 2.1) and Backstage 1.58.0-next.1 (RHDH next) — 9 added, 0 removed, 206 upgraded, 4 unchanged packages.
+Changes between Backstage 1.54.7 (RHDH 2.1) and Backstage 1.58.0-next.2 (RHDH next) — 10 added, 0 removed, 206 upgraded, 4 unchanged packages.
 
 ## Summary
 
-- [Newly added packages](#newly-added-packages): 9 packages
-- [Breaking changes](#breaking-changes): 31 packages
+- [Newly added packages](#newly-added-packages): 10 packages
+- [Breaking changes](#breaking-changes): 37 packages
 - [Major version bumps](#major-version-bumps): 3 packages
-- [0.x minor version bumps](#0x-minor-version-bumps): 5 packages
+- [0.x minor version bumps](#0x-minor-version-bumps): 7 packages
 - [0.0.x patch version bumps](#00x-patch-version-bumps): 4 packages
-- [0.x patch version bumps](#0x-patch-version-bumps): 87 packages
+- [0.x patch version bumps](#0x-patch-version-bumps): 90 packages
 - [Other minor version bumps](#other-minor-version-bumps): 22 packages
 - [Other patch version bumps](#other-patch-version-bumps): 7 packages
-- [Excluded dependency updates](#excluded-dependency-updates): 47 packages
+- [Excluded dependency updates](#excluded-dependency-updates): 36 packages
 
 ## Table of contents
 
 - [Newly added packages](#newly-added-packages)
-  - [`@backstage/cli-module-catalog` (new, 0.2.2-next.0)](#backstagecli-module-catalog-new-022-next0)
-  - [`@backstage/cli-module-package-manager-yarn` (new, 0.1.6-next.0)](#backstagecli-module-package-manager-yarn-new-016-next0)
-  - [`@backstage/cli-module-scaffolder` (new, 0.2.2-next.0)](#backstagecli-module-scaffolder-new-022-next0)
-  - [`@backstage/cli-module-search` (new, 0.2.2-next.0)](#backstagecli-module-search-new-022-next0)
+  - [`@backstage/cli-module-catalog` (new, 0.2.2-next.1)](#backstagecli-module-catalog-new-022-next1)
+  - [`@backstage/cli-module-package-manager-yarn` (new, 0.1.6-next.1)](#backstagecli-module-package-manager-yarn-new-016-next1)
+  - [`@backstage/cli-module-plugin-analyzer` (new, 0.1.0-next.0)](#backstagecli-module-plugin-analyzer-new-010-next0)
+  - [`@backstage/cli-module-scaffolder` (new, 0.2.2-next.1)](#backstagecli-module-scaffolder-new-022-next1)
+  - [`@backstage/cli-module-search` (new, 0.2.2-next.1)](#backstagecli-module-search-new-022-next1)
   - [`@backstage/frontend-adapter-react-router-v6` (new, 0.2.1-next.0)](#backstagefrontend-adapter-react-router-v6-new-021-next0)
   - [`@backstage/frontend-adapter-react-router-v7` (new, 0.2.1-next.0)](#backstagefrontend-adapter-react-router-v7-new-021-next0)
   - [`@backstage/frontend-adapter-tanstack-router` (new, 0.2.1-next.0)](#backstagefrontend-adapter-tanstack-router-new-021-next0)
-  - [`@backstage/plugin-scaffolder-backend-module-workspace-database` (new, 0.1.3-next.0)](#backstageplugin-scaffolder-backend-module-workspace-database-new-013-next0)
+  - [`@backstage/plugin-scaffolder-backend-module-workspace-database` (new, 0.1.3-next.1)](#backstageplugin-scaffolder-backend-module-workspace-database-new-013-next1)
   - [`@backstage/plugin-techdocs-backend-module-zensical` (new, 0.1.3-next.0)](#backstageplugin-techdocs-backend-module-zensical-new-013-next0)
 - [Breaking changes](#breaking-changes)
-  - [`@backstage/backend-defaults` (0.17.8 → 0.20.0-next.1)](#backstagebackend-defaults-0178--0200-next1)
-  - [`@backstage/backend-dynamic-feature-service` (0.8.6 → 0.9.0-next.1)](#backstagebackend-dynamic-feature-service-086--090-next1)
-  - [`@backstage/backend-plugin-api` (1.10.0 → 1.12.1-next.1)](#backstagebackend-plugin-api-1100--1121-next1)
-  - [`@backstage/cli-module-build` (0.1.7 → 0.2.0-next.0)](#backstagecli-module-build-017--020-next0)
+  - [`@backstage/backend-defaults` (0.17.8 → 0.20.0-next.2)](#backstagebackend-defaults-0178--0200-next2)
+  - [`@backstage/backend-dynamic-feature-service` (0.8.6 → 0.9.0-next.2)](#backstagebackend-dynamic-feature-service-086--090-next2)
+  - [`@backstage/backend-plugin-api` (1.10.0 → 1.12.1-next.2)](#backstagebackend-plugin-api-1100--1121-next2)
+  - [`@backstage/cli` (0.36.5 → 0.37.0-next.1)](#backstagecli-0365--0370-next1)
+  - [`@backstage/cli-module-build` (0.1.7 → 0.2.0-next.1)](#backstagecli-module-build-017--020-next1)
+  - [`@backstage/cli-node` (0.3.4 → 0.4.0-next.1)](#backstagecli-node-034--040-next1)
   - [`@backstage/connections` (0.3.0 → 0.5.0-next.0)](#backstageconnections-030--050-next0)
   - [`@backstage/core-compat-api` (0.5.14 → 0.6.1-next.1)](#backstagecore-compat-api-0514--061-next1)
   - [`@backstage/core-plugin-api` (1.12.9 → 1.13.1-next.0)](#backstagecore-plugin-api-1129--1131-next0)
+  - [`@backstage/eslint-plugin` (0.3.2 → 0.4.0-next.0)](#backstageeslint-plugin-032--040-next0)
   - [`@backstage/filter-predicates` (0.1.4 → 0.2.1)](#backstagefilter-predicates-014--021)
   - [`@backstage/frontend-app-api` (0.16.7 → 1.0.2-next.1)](#backstagefrontend-app-api-0167--102-next1)
   - [`@backstage/frontend-plugin-api` (0.18.0 → 1.1.0-next.0)](#backstagefrontend-plugin-api-0180--110-next0)
-  - [`@backstage/frontend-test-utils` (0.6.3 → 1.0.1-next.1)](#backstagefrontend-test-utils-063--101-next1)
-  - [`@backstage/plugin-app` (0.5.2 → 0.6.2-next.1)](#backstageplugin-app-052--062-next1)
+  - [`@backstage/frontend-test-utils` (0.6.3 → 1.0.1-next.2)](#backstagefrontend-test-utils-063--101-next2)
+  - [`@backstage/plugin-app` (0.5.2 → 0.6.2-next.2)](#backstageplugin-app-052--062-next2)
   - [`@backstage/plugin-app-react` (0.2.6 → 0.3.1-next.0)](#backstageplugin-app-react-026--031-next0)
-  - [`@backstage/plugin-auth-backend` (0.30.0 → 0.31.2-next.1)](#backstageplugin-auth-backend-0300--0312-next1)
-  - [`@backstage/plugin-auth-backend-module-atlassian-provider` (0.4.18 → 0.5.2-next.0)](#backstageplugin-auth-backend-module-atlassian-provider-0418--052-next0)
-  - [`@backstage/plugin-auth-backend-module-aws-alb-provider` (0.4.19 → 0.5.0-next.0)](#backstageplugin-auth-backend-module-aws-alb-provider-0419--050-next0)
-  - [`@backstage/plugin-auth-backend-module-cloudflare-access-provider` (0.4.18 → 0.5.4-next.1)](#backstageplugin-auth-backend-module-cloudflare-access-provider-0418--054-next1)
-  - [`@backstage/plugin-catalog-backend` (3.9.1 → 4.0.7-next.1)](#backstageplugin-catalog-backend-391--407-next1)
-  - [`@backstage/plugin-catalog-backend-module-incremental-ingestion` (0.7.15 → 0.9.2-next.1)](#backstageplugin-catalog-backend-module-incremental-ingestion-0715--092-next1)
-  - [`@backstage/plugin-catalog-backend-module-ldap` (0.12.8 → 0.13.1-next.0)](#backstageplugin-catalog-backend-module-ldap-0128--0131-next0)
-  - [`@backstage/plugin-catalog-react` (3.2.2 → 4.0.1-next.1)](#backstageplugin-catalog-react-322--401-next1)
+  - [`@backstage/plugin-auth-backend` (0.30.0 → 0.32.0-next.2)](#backstageplugin-auth-backend-0300--0320-next2)
+  - [`@backstage/plugin-auth-backend-module-atlassian-provider` (0.4.18 → 0.5.2-next.1)](#backstageplugin-auth-backend-module-atlassian-provider-0418--052-next1)
+  - [`@backstage/plugin-auth-backend-module-aws-alb-provider` (0.4.19 → 0.5.0-next.1)](#backstageplugin-auth-backend-module-aws-alb-provider-0419--050-next1)
+  - [`@backstage/plugin-auth-backend-module-cloudflare-access-provider` (0.4.18 → 0.5.4-next.2)](#backstageplugin-auth-backend-module-cloudflare-access-provider-0418--054-next2)
+  - [`@backstage/plugin-auth-node` (0.7.5 → 0.8.0-next.1)](#backstageplugin-auth-node-075--080-next1)
+  - [`@backstage/plugin-catalog-backend` (3.9.1 → 4.0.7-next.2)](#backstageplugin-catalog-backend-391--407-next2)
+  - [`@backstage/plugin-catalog-backend-module-incremental-ingestion` (0.7.15 → 0.9.2-next.2)](#backstageplugin-catalog-backend-module-incremental-ingestion-0715--092-next2)
+  - [`@backstage/plugin-catalog-backend-module-ldap` (0.12.8 → 0.13.1-next.1)](#backstageplugin-catalog-backend-module-ldap-0128--0131-next1)
+  - [`@backstage/plugin-catalog-react` (3.2.2 → 4.0.1-next.2)](#backstageplugin-catalog-react-322--401-next2)
   - [`@backstage/plugin-events-backend-module-azure` (0.2.34 → 0.3.1-next.0)](#backstageplugin-events-backend-module-azure-0234--031-next0)
   - [`@backstage/plugin-events-backend-module-github` (0.4.15 → 0.5.1-next.1)](#backstageplugin-events-backend-module-github-0415--051-next1)
   - [`@backstage/plugin-events-backend-module-gitlab` (0.3.15 → 0.4.1-next.0)](#backstageplugin-events-backend-module-gitlab-0315--041-next0)
-  - [`@backstage/plugin-kubernetes-react` (0.5.23 → 0.6.3-next.1)](#backstageplugin-kubernetes-react-0523--063-next1)
-  - [`@backstage/plugin-scaffolder-backend-module-gcp` (0.2.24 → 0.3.1-next.1)](#backstageplugin-scaffolder-backend-module-gcp-0224--031-next1)
-  - [`@backstage/plugin-scaffolder-backend-module-github` (0.9.13 → 0.10.5-next.1)](#backstageplugin-scaffolder-backend-module-github-0913--0105-next1)
-  - [`@backstage/plugin-scaffolder-backend-module-sentry` (0.3.7 → 0.4.3-next.0)](#backstageplugin-scaffolder-backend-module-sentry-037--043-next0)
+  - [`@backstage/plugin-kubernetes-backend` (0.21.10 → 0.22.0-next.1)](#backstageplugin-kubernetes-backend-02110--0220-next1)
+  - [`@backstage/plugin-kubernetes-node` (0.4.7 → 0.4.11-next.1)](#backstageplugin-kubernetes-node-047--0411-next1)
+  - [`@backstage/plugin-kubernetes-react` (0.5.23 → 0.7.0-next.2)](#backstageplugin-kubernetes-react-0523--070-next2)
+  - [`@backstage/plugin-scaffolder-backend-module-gcp` (0.2.24 → 0.3.1-next.2)](#backstageplugin-scaffolder-backend-module-gcp-0224--031-next2)
+  - [`@backstage/plugin-scaffolder-backend-module-github` (0.9.13 → 0.10.5-next.2)](#backstageplugin-scaffolder-backend-module-github-0913--0105-next2)
+  - [`@backstage/plugin-scaffolder-backend-module-sentry` (0.3.7 → 0.4.3-next.1)](#backstageplugin-scaffolder-backend-module-sentry-037--043-next1)
   - [`@backstage/plugin-search-backend-module-elasticsearch` (1.8.7 → 2.0.3-next.0)](#backstageplugin-search-backend-module-elasticsearch-187--203-next0)
-  - [`@backstage/plugin-techdocs-node` (1.15.4 → 2.3.1-next.1)](#backstageplugin-techdocs-node-1154--231-next1)
+  - [`@backstage/plugin-techdocs-node` (1.15.4 → 2.3.1-next.2)](#backstageplugin-techdocs-node-1154--231-next2)
   - [`@backstage/ui` (0.17.1 → 0.20.1-next.0)](#backstageui-0171--0201-next0)
 - [Major version bumps](#major-version-bumps)
   - [`@backstage/frontend-dev-utils` (0.1.5 → 1.0.1-next.1)](#backstagefrontend-dev-utils-015--101-next1)
-  - [`@backstage/plugin-scaffolder-node` (0.13.6 → 1.0.2-next.1)](#backstageplugin-scaffolder-node-0136--102-next1)
-  - [`@backstage/plugin-scaffolder-react` (2.0.3 → 3.1.0-next.1)](#backstageplugin-scaffolder-react-203--310-next1)
+  - [`@backstage/plugin-scaffolder-node` (0.13.6 → 2.0.0-next.2)](#backstageplugin-scaffolder-node-0136--200-next2)
+  - [`@backstage/plugin-scaffolder-react` (2.0.3 → 3.1.0-next.2)](#backstageplugin-scaffolder-react-203--310-next2)
 - [0.x minor version bumps](#0x-minor-version-bumps)
-  - [`@backstage/plugin-catalog-backend-module-github` (0.13.5 → 0.14.4-next.1)](#backstageplugin-catalog-backend-module-github-0135--0144-next1)
+  - [`@backstage/plugin-catalog-backend-module-github` (0.13.5 → 0.14.4-next.2)](#backstageplugin-catalog-backend-module-github-0135--0144-next2)
+  - [`@backstage/plugin-catalog-graph` (0.6.7 → 0.7.0-next.2)](#backstageplugin-catalog-graph-067--070-next2)
   - [`@backstage/plugin-events-node` (0.4.25 → 0.5.1-next.0)](#backstageplugin-events-node-0425--051-next0)
-  - [`@backstage/plugin-notifications` (0.5.20 → 0.6.3-next.1)](#backstageplugin-notifications-0520--063-next1)
-  - [`@backstage/plugin-org` (0.7.8 → 0.8.2-next.1)](#backstageplugin-org-078--082-next1)
-  - [`@backstage/plugin-scaffolder-backend-module-gitlab` (0.11.10 → 0.12.5-next.1)](#backstageplugin-scaffolder-backend-module-gitlab-01110--0125-next1)
+  - [`@backstage/plugin-kubernetes-common` (0.9.12 → 0.10.0-next.0)](#backstageplugin-kubernetes-common-0912--0100-next0)
+  - [`@backstage/plugin-notifications` (0.5.20 → 0.6.3-next.2)](#backstageplugin-notifications-0520--063-next2)
+  - [`@backstage/plugin-org` (0.7.8 → 0.8.2-next.2)](#backstageplugin-org-078--082-next2)
+  - [`@backstage/plugin-scaffolder-backend-module-gitlab` (0.11.10 → 0.12.5-next.2)](#backstageplugin-scaffolder-backend-module-gitlab-01110--0125-next2)
 - [0.0.x patch version bumps](#00x-patch-version-bumps)
-  - [`@backstage/plugin-kubernetes-cluster` (0.0.40 → 0.0.44-next.1)](#backstageplugin-kubernetes-cluster-0040--0044-next1)
-  - [`@backstage/plugin-signals` (0.0.34 → 0.0.38-next.1)](#backstageplugin-signals-0034--0038-next1)
-  - [`@backstage/plugin-signals-react` (0.0.25 → 0.0.29-next.0)](#backstageplugin-signals-react-0025--0029-next0)
+  - [`@backstage/plugin-kubernetes-cluster` (0.0.40 → 0.0.44-next.2)](#backstageplugin-kubernetes-cluster-0040--0044-next2)
+  - [`@backstage/plugin-signals` (0.0.34 → 0.0.38-next.2)](#backstageplugin-signals-0034--0038-next2)
+  - [`@backstage/plugin-signals-react` (0.0.25 → 0.0.29-next.1)](#backstageplugin-signals-react-0025--0029-next1)
   - [`@backstage/release-manifests` (0.0.14 → 0.0.16)](#backstagerelease-manifests-0014--0016)
 - [0.x patch version bumps](#0x-patch-version-bumps)
-  - [`@backstage/backend-openapi-utils` (0.7.1 → 0.7.5-next.0)](#backstagebackend-openapi-utils-071--075-next0)
-  - [`@backstage/cli` (0.36.5 → 0.36.9-next.0)](#backstagecli-0365--0369-next0)
+  - [`@backstage/backend-openapi-utils` (0.7.1 → 0.7.5-next.1)](#backstagebackend-openapi-utils-071--075-next1)
   - [`@backstage/cli-common` (0.3.0 → 0.3.3)](#backstagecli-common-030--033)
-  - [`@backstage/cli-defaults` (0.1.5 → 0.1.9-next.0)](#backstagecli-defaults-015--019-next0)
-  - [`@backstage/cli-module-actions` (0.1.3 → 0.1.6-next.0)](#backstagecli-module-actions-013--016-next0)
-  - [`@backstage/cli-module-auth` (0.1.4 → 0.1.7-next.0)](#backstagecli-module-auth-014--017-next0)
-  - [`@backstage/cli-module-info` (0.1.4 → 0.1.7-next.0)](#backstagecli-module-info-014--017-next0)
-  - [`@backstage/cli-module-maintenance` (0.1.4 → 0.1.8-next.0)](#backstagecli-module-maintenance-014--018-next0)
-  - [`@backstage/cli-module-migrate` (0.2.1 → 0.2.4-next.0)](#backstagecli-module-migrate-021--024-next0)
-  - [`@backstage/cli-module-new` (0.1.6 → 0.1.10-next.0)](#backstagecli-module-new-016--0110-next0)
-  - [`@backstage/cli-module-test-jest` (0.1.5 → 0.1.9-next.0)](#backstagecli-module-test-jest-015--019-next0)
-  - [`@backstage/cli-node` (0.3.4 → 0.3.7-next.0)](#backstagecli-node-034--037-next0)
-  - [`@backstage/core-components` (0.18.13 → 0.18.17-next.1)](#backstagecore-components-01813--01817-next1)
-  - [`@backstage/create-app` (0.9.1 → 0.9.5-next.1)](#backstagecreate-app-091--095-next1)
-  - [`@backstage/eslint-plugin` (0.3.2 → 0.3.4)](#backstageeslint-plugin-032--034)
+  - [`@backstage/cli-defaults` (0.1.5 → 0.1.9-next.1)](#backstagecli-defaults-015--019-next1)
+  - [`@backstage/cli-module-actions` (0.1.3 → 0.1.6-next.1)](#backstagecli-module-actions-013--016-next1)
+  - [`@backstage/cli-module-auth` (0.1.4 → 0.1.7-next.1)](#backstagecli-module-auth-014--017-next1)
+  - [`@backstage/cli-module-info` (0.1.4 → 0.1.7-next.1)](#backstagecli-module-info-014--017-next1)
+  - [`@backstage/cli-module-lint` (0.1.5 → 0.1.8-next.1)](#backstagecli-module-lint-015--018-next1)
+  - [`@backstage/cli-module-maintenance` (0.1.4 → 0.1.8-next.1)](#backstagecli-module-maintenance-014--018-next1)
+  - [`@backstage/cli-module-migrate` (0.2.1 → 0.2.4-next.1)](#backstagecli-module-migrate-021--024-next1)
+  - [`@backstage/cli-module-new` (0.1.6 → 0.1.10-next.1)](#backstagecli-module-new-016--0110-next1)
+  - [`@backstage/cli-module-test-jest` (0.1.5 → 0.1.9-next.1)](#backstagecli-module-test-jest-015--019-next1)
+  - [`@backstage/core-components` (0.18.13 → 0.18.17-next.2)](#backstagecore-components-01813--01817-next2)
+  - [`@backstage/create-app` (0.9.1 → 0.9.5-next.2)](#backstagecreate-app-091--095-next2)
   - [`@backstage/frontend-defaults` (0.5.5 → 0.5.9-next.1)](#backstagefrontend-defaults-055--059-next1)
-  - [`@backstage/frontend-dynamic-feature-loader` (0.1.15 → 0.1.19-next.0)](#backstagefrontend-dynamic-feature-loader-0115--0119-next0)
+  - [`@backstage/frontend-dynamic-feature-loader` (0.1.15 → 0.1.19-next.1)](#backstagefrontend-dynamic-feature-loader-0115--0119-next1)
   - [`@backstage/integration-aws-node` (0.2.1 → 0.2.5-next.0)](#backstageintegration-aws-node-021--025-next0)
-  - [`@backstage/module-federation-common` (0.1.4 → 0.1.7)](#backstagemodule-federation-common-014--017)
-  - [`@backstage/plugin-api-docs` (0.14.4 → 0.14.10-next.1)](#backstageplugin-api-docs-0144--01410-next1)
+  - [`@backstage/module-federation-common` (0.1.4 → 0.1.8-next.0)](#backstagemodule-federation-common-014--018-next0)
+  - [`@backstage/plugin-api-docs` (0.14.4 → 0.14.10-next.2)](#backstageplugin-api-docs-0144--01410-next2)
   - [`@backstage/plugin-api-docs-module-protoc-gen-doc` (0.1.11 → 0.1.12)](#backstageplugin-api-docs-module-protoc-gen-doc-0111--0112)
-  - [`@backstage/plugin-app-backend` (0.5.17 → 0.5.21-next.0)](#backstageplugin-app-backend-0517--0521-next0)
-  - [`@backstage/plugin-app-module-user-settings` (0.1.1 → 0.1.5-next.1)](#backstageplugin-app-module-user-settings-011--015-next1)
+  - [`@backstage/plugin-app-backend` (0.5.17 → 0.5.21-next.1)](#backstageplugin-app-backend-0517--0521-next1)
+  - [`@backstage/plugin-app-module-user-settings` (0.1.1 → 0.1.5-next.2)](#backstageplugin-app-module-user-settings-011--015-next2)
   - [`@backstage/plugin-app-visualizer` (0.2.7 → 0.2.11-next.1)](#backstageplugin-app-visualizer-027--0211-next1)
-  - [`@backstage/plugin-auth` (0.1.11 → 0.1.15-next.0)](#backstageplugin-auth-0111--0115-next0)
-  - [`@backstage/plugin-auth-backend-module-auth0-provider` (0.4.4 → 0.4.9-next.1)](#backstageplugin-auth-backend-module-auth0-provider-044--049-next1)
-  - [`@backstage/plugin-auth-backend-module-azure-easyauth-provider` (0.2.23 → 0.2.27-next.0)](#backstageplugin-auth-backend-module-azure-easyauth-provider-0223--0227-next0)
-  - [`@backstage/plugin-auth-backend-module-gcp-iap-provider` (0.4.18 → 0.4.22-next.0)](#backstageplugin-auth-backend-module-gcp-iap-provider-0418--0422-next0)
-  - [`@backstage/plugin-auth-backend-module-github-provider` (0.5.6 → 0.5.10-next.0)](#backstageplugin-auth-backend-module-github-provider-056--0510-next0)
-  - [`@backstage/plugin-auth-backend-module-guest-provider` (0.2.22 → 0.2.26-next.0)](#backstageplugin-auth-backend-module-guest-provider-0222--0226-next0)
-  - [`@backstage/plugin-auth-backend-module-microsoft-provider` (0.3.18 → 0.3.22-next.0)](#backstageplugin-auth-backend-module-microsoft-provider-0318--0322-next0)
-  - [`@backstage/plugin-auth-backend-module-oauth2-proxy-provider` (0.3.2 → 0.3.6-next.0)](#backstageplugin-auth-backend-module-oauth2-proxy-provider-032--036-next0)
-  - [`@backstage/plugin-auth-backend-module-oidc-provider` (0.4.20 → 0.4.24-next.0)](#backstageplugin-auth-backend-module-oidc-provider-0420--0424-next0)
-  - [`@backstage/plugin-auth-backend-module-pinniped-provider` (0.3.17 → 0.3.21-next.0)](#backstageplugin-auth-backend-module-pinniped-provider-0317--0321-next0)
-  - [`@backstage/plugin-auth-backend-module-vmware-cloud-provider` (0.5.17 → 0.5.21-next.0)](#backstageplugin-auth-backend-module-vmware-cloud-provider-0517--0521-next0)
-  - [`@backstage/plugin-auth-node` (0.7.5 → 0.7.9-next.0)](#backstageplugin-auth-node-075--079-next0)
+  - [`@backstage/plugin-auth` (0.1.11 → 0.1.15-next.1)](#backstageplugin-auth-0111--0115-next1)
+  - [`@backstage/plugin-auth-backend-module-auth0-provider` (0.4.4 → 0.4.9-next.2)](#backstageplugin-auth-backend-module-auth0-provider-044--049-next2)
+  - [`@backstage/plugin-auth-backend-module-azure-easyauth-provider` (0.2.23 → 0.2.27-next.1)](#backstageplugin-auth-backend-module-azure-easyauth-provider-0223--0227-next1)
+  - [`@backstage/plugin-auth-backend-module-bitbucket-provider` (0.3.18 → 0.3.22-next.1)](#backstageplugin-auth-backend-module-bitbucket-provider-0318--0322-next1)
+  - [`@backstage/plugin-auth-backend-module-bitbucket-server-provider` (0.2.18 → 0.2.22-next.1)](#backstageplugin-auth-backend-module-bitbucket-server-provider-0218--0222-next1)
+  - [`@backstage/plugin-auth-backend-module-gcp-iap-provider` (0.4.18 → 0.4.22-next.1)](#backstageplugin-auth-backend-module-gcp-iap-provider-0418--0422-next1)
+  - [`@backstage/plugin-auth-backend-module-github-provider` (0.5.6 → 0.5.10-next.1)](#backstageplugin-auth-backend-module-github-provider-056--0510-next1)
+  - [`@backstage/plugin-auth-backend-module-gitlab-provider` (0.4.6 → 0.4.10-next.1)](#backstageplugin-auth-backend-module-gitlab-provider-046--0410-next1)
+  - [`@backstage/plugin-auth-backend-module-google-provider` (0.3.18 → 0.3.22-next.1)](#backstageplugin-auth-backend-module-google-provider-0318--0322-next1)
+  - [`@backstage/plugin-auth-backend-module-guest-provider` (0.2.22 → 0.2.26-next.1)](#backstageplugin-auth-backend-module-guest-provider-0222--0226-next1)
+  - [`@backstage/plugin-auth-backend-module-microsoft-provider` (0.3.18 → 0.3.22-next.1)](#backstageplugin-auth-backend-module-microsoft-provider-0318--0322-next1)
+  - [`@backstage/plugin-auth-backend-module-oauth2-provider` (0.4.18 → 0.4.22-next.1)](#backstageplugin-auth-backend-module-oauth2-provider-0418--0422-next1)
+  - [`@backstage/plugin-auth-backend-module-oauth2-proxy-provider` (0.3.2 → 0.3.6-next.1)](#backstageplugin-auth-backend-module-oauth2-proxy-provider-032--036-next1)
+  - [`@backstage/plugin-auth-backend-module-oidc-provider` (0.4.20 → 0.4.24-next.1)](#backstageplugin-auth-backend-module-oidc-provider-0420--0424-next1)
+  - [`@backstage/plugin-auth-backend-module-okta-provider` (0.2.18 → 0.2.22-next.1)](#backstageplugin-auth-backend-module-okta-provider-0218--0222-next1)
+  - [`@backstage/plugin-auth-backend-module-onelogin-provider` (0.3.18 → 0.3.22-next.1)](#backstageplugin-auth-backend-module-onelogin-provider-0318--0322-next1)
+  - [`@backstage/plugin-auth-backend-module-openshift-provider` (0.1.10 → 0.1.14-next.1)](#backstageplugin-auth-backend-module-openshift-provider-0110--0114-next1)
+  - [`@backstage/plugin-auth-backend-module-pinniped-provider` (0.3.17 → 0.3.21-next.1)](#backstageplugin-auth-backend-module-pinniped-provider-0317--0321-next1)
+  - [`@backstage/plugin-auth-backend-module-vmware-cloud-provider` (0.5.17 → 0.5.21-next.1)](#backstageplugin-auth-backend-module-vmware-cloud-provider-0517--0521-next1)
   - [`@backstage/plugin-auth-react` (0.1.30 → 0.1.34-next.1)](#backstageplugin-auth-react-0130--0134-next1)
   - [`@backstage/plugin-bitbucket-cloud-common` (0.3.12 → 0.3.16-next.1)](#backstageplugin-bitbucket-cloud-common-0312--0316-next1)
-  - [`@backstage/plugin-catalog-backend-module-ai-model` (0.1.3 → 0.1.7-next.0)](#backstageplugin-catalog-backend-module-ai-model-013--017-next0)
-  - [`@backstage/plugin-catalog-backend-module-aws` (0.4.27 → 0.4.31-next.1)](#backstageplugin-catalog-backend-module-aws-0427--0431-next1)
-  - [`@backstage/plugin-catalog-backend-module-azure` (0.3.21 → 0.3.26-next.1)](#backstageplugin-catalog-backend-module-azure-0321--0326-next1)
-  - [`@backstage/plugin-catalog-backend-module-bitbucket-cloud` (0.5.14 → 0.5.18-next.1)](#backstageplugin-catalog-backend-module-bitbucket-cloud-0514--0518-next1)
-  - [`@backstage/plugin-catalog-backend-module-bitbucket-server` (0.5.14 → 0.5.18-next.1)](#backstageplugin-catalog-backend-module-bitbucket-server-0514--0518-next1)
-  - [`@backstage/plugin-catalog-backend-module-gitea` (0.1.15 → 0.1.19-next.1)](#backstageplugin-catalog-backend-module-gitea-0115--0119-next1)
-  - [`@backstage/plugin-catalog-backend-module-github-org` (0.3.25 → 0.3.29-next.0)](#backstageplugin-catalog-backend-module-github-org-0325--0329-next0)
-  - [`@backstage/plugin-catalog-backend-module-gitlab` (0.8.7 → 0.8.12-next.1)](#backstageplugin-catalog-backend-module-gitlab-087--0812-next1)
-  - [`@backstage/plugin-catalog-backend-module-msgraph` (0.10.5 → 0.10.9-next.0)](#backstageplugin-catalog-backend-module-msgraph-0105--0109-next0)
-  - [`@backstage/plugin-catalog-backend-module-puppetdb` (0.2.25 → 0.2.29-next.0)](#backstageplugin-catalog-backend-module-puppetdb-0225--0229-next0)
-  - [`@backstage/plugin-catalog-backend-module-unprocessed` (0.6.15 → 0.6.19-next.0)](#backstageplugin-catalog-backend-module-unprocessed-0615--0619-next0)
-  - [`@backstage/plugin-catalog-graph` (0.6.7 → 0.6.11-next.1)](#backstageplugin-catalog-graph-067--0611-next1)
+  - [`@backstage/plugin-catalog-backend-module-ai-model` (0.1.3 → 0.1.7-next.1)](#backstageplugin-catalog-backend-module-ai-model-013--017-next1)
+  - [`@backstage/plugin-catalog-backend-module-aws` (0.4.27 → 0.4.31-next.2)](#backstageplugin-catalog-backend-module-aws-0427--0431-next2)
+  - [`@backstage/plugin-catalog-backend-module-azure` (0.3.21 → 0.3.26-next.2)](#backstageplugin-catalog-backend-module-azure-0321--0326-next2)
+  - [`@backstage/plugin-catalog-backend-module-bitbucket-cloud` (0.5.14 → 0.5.18-next.2)](#backstageplugin-catalog-backend-module-bitbucket-cloud-0514--0518-next2)
+  - [`@backstage/plugin-catalog-backend-module-bitbucket-server` (0.5.14 → 0.5.18-next.2)](#backstageplugin-catalog-backend-module-bitbucket-server-0514--0518-next2)
+  - [`@backstage/plugin-catalog-backend-module-gitea` (0.1.15 → 0.1.19-next.2)](#backstageplugin-catalog-backend-module-gitea-0115--0119-next2)
+  - [`@backstage/plugin-catalog-backend-module-github-org` (0.3.25 → 0.3.29-next.1)](#backstageplugin-catalog-backend-module-github-org-0325--0329-next1)
+  - [`@backstage/plugin-catalog-backend-module-gitlab` (0.8.7 → 0.8.12-next.2)](#backstageplugin-catalog-backend-module-gitlab-087--0812-next2)
+  - [`@backstage/plugin-catalog-backend-module-msgraph` (0.10.5 → 0.10.9-next.1)](#backstageplugin-catalog-backend-module-msgraph-0105--0109-next1)
+  - [`@backstage/plugin-catalog-backend-module-puppetdb` (0.2.25 → 0.2.29-next.1)](#backstageplugin-catalog-backend-module-puppetdb-0225--0229-next1)
+  - [`@backstage/plugin-catalog-backend-module-unprocessed` (0.6.15 → 0.6.19-next.1)](#backstageplugin-catalog-backend-module-unprocessed-0615--0619-next1)
   - [`@backstage/plugin-catalog-import` (0.13.17 → 0.13.21-next.1)](#backstageplugin-catalog-import-01317--01321-next1)
   - [`@backstage/plugin-catalog-unprocessed-entities` (0.2.34 → 0.2.38-next.1)](#backstageplugin-catalog-unprocessed-entities-0234--0238-next1)
-  - [`@backstage/plugin-config-schema` (0.1.83 → 0.1.87-next.1)](#backstageplugin-config-schema-0183--0187-next1)
+  - [`@backstage/plugin-config-schema` (0.1.83 → 0.1.87-next.2)](#backstageplugin-config-schema-0183--0187-next2)
   - [`@backstage/plugin-devtools` (0.1.42 → 0.1.46-next.1)](#backstageplugin-devtools-0142--0146-next1)
   - [`@backstage/plugin-devtools-react` (0.2.5 → 0.2.9-next.0)](#backstageplugin-devtools-react-025--029-next0)
   - [`@backstage/plugin-events-backend` (0.6.5 → 0.6.9-next.0)](#backstageplugin-events-backend-065--069-next0)
   - [`@backstage/plugin-events-backend-module-google-pubsub` (0.2.6 → 0.2.10-next.0)](#backstageplugin-events-backend-module-google-pubsub-026--0210-next0)
-  - [`@backstage/plugin-home` (0.9.9 → 0.9.13-next.1)](#backstageplugin-home-099--0913-next1)
-  - [`@backstage/plugin-home-react` (0.1.41 → 0.1.45-next.1)](#backstageplugin-home-react-0141--0145-next1)
-  - [`@backstage/plugin-kubernetes` (0.12.22 → 0.12.26-next.1)](#backstageplugin-kubernetes-01222--01226-next1)
-  - [`@backstage/plugin-kubernetes-backend` (0.21.10 → 0.21.16-next.0)](#backstageplugin-kubernetes-backend-02110--02116-next0)
-  - [`@backstage/plugin-kubernetes-common` (0.9.12 → 0.9.15)](#backstageplugin-kubernetes-common-0912--0915)
-  - [`@backstage/plugin-kubernetes-node` (0.4.7 → 0.4.11-next.0)](#backstageplugin-kubernetes-node-047--0411-next0)
-  - [`@backstage/plugin-mcp-actions-backend` (0.2.1 → 0.2.5-next.0)](#backstageplugin-mcp-actions-backend-021--025-next0)
-  - [`@backstage/plugin-mui-to-bui` (0.2.10 → 0.2.14-next.0)](#backstageplugin-mui-to-bui-0210--0214-next0)
-  - [`@backstage/plugin-notifications-backend` (0.6.8 → 0.6.12-next.0)](#backstageplugin-notifications-backend-068--0612-next0)
-  - [`@backstage/plugin-notifications-backend-module-email` (0.3.24 → 0.3.28-next.0)](#backstageplugin-notifications-backend-module-email-0324--0328-next0)
-  - [`@backstage/plugin-notifications-backend-module-slack` (0.4.5 → 0.4.9-next.0)](#backstageplugin-notifications-backend-module-slack-045--049-next0)
+  - [`@backstage/plugin-home` (0.9.9 → 0.9.13-next.2)](#backstageplugin-home-099--0913-next2)
+  - [`@backstage/plugin-home-react` (0.1.41 → 0.1.45-next.2)](#backstageplugin-home-react-0141--0145-next2)
+  - [`@backstage/plugin-kubernetes` (0.12.22 → 0.12.26-next.2)](#backstageplugin-kubernetes-01222--01226-next2)
+  - [`@backstage/plugin-mcp-actions-backend` (0.2.1 → 0.2.5-next.1)](#backstageplugin-mcp-actions-backend-021--025-next1)
+  - [`@backstage/plugin-mui-to-bui` (0.2.10 → 0.2.14-next.1)](#backstageplugin-mui-to-bui-0210--0214-next1)
+  - [`@backstage/plugin-notifications-backend` (0.6.8 → 0.6.12-next.1)](#backstageplugin-notifications-backend-068--0612-next1)
+  - [`@backstage/plugin-notifications-backend-module-email` (0.3.24 → 0.3.28-next.1)](#backstageplugin-notifications-backend-module-email-0324--0328-next1)
+  - [`@backstage/plugin-notifications-backend-module-slack` (0.4.5 → 0.4.9-next.1)](#backstageplugin-notifications-backend-module-slack-045--049-next1)
   - [`@backstage/plugin-notifications-node` (0.2.29 → 0.2.33-next.0)](#backstageplugin-notifications-node-0229--0233-next0)
   - [`@backstage/plugin-org-react` (0.1.53 → 0.1.57-next.1)](#backstageplugin-org-react-0153--0157-next1)
-  - [`@backstage/plugin-permission-react` (0.5.4 → 0.5.8-next.0)](#backstageplugin-permission-react-054--058-next0)
-  - [`@backstage/plugin-proxy-backend` (0.6.17 → 0.6.21-next.0)](#backstageplugin-proxy-backend-0617--0621-next0)
-  - [`@backstage/plugin-scaffolder-backend-module-azure` (0.2.25 → 0.2.29-next.1)](#backstageplugin-scaffolder-backend-module-azure-0225--0229-next1)
-  - [`@backstage/plugin-scaffolder-backend-module-bitbucket-cloud` (0.3.10 → 0.3.14-next.1)](#backstageplugin-scaffolder-backend-module-bitbucket-cloud-0310--0314-next1)
-  - [`@backstage/plugin-scaffolder-backend-module-bitbucket-server` (0.2.25 → 0.2.29-next.1)](#backstageplugin-scaffolder-backend-module-bitbucket-server-0225--0229-next1)
-  - [`@backstage/plugin-scaffolder-backend-module-confluence-to-markdown` (0.3.25 → 0.3.29-next.1)](#backstageplugin-scaffolder-backend-module-confluence-to-markdown-0325--0329-next1)
-  - [`@backstage/plugin-scaffolder-node-test-utils` (0.3.14 → 0.3.18-next.0)](#backstageplugin-scaffolder-node-test-utils-0314--0318-next0)
-  - [`@backstage/plugin-search-backend-module-catalog` (0.3.18 → 0.3.22-next.0)](#backstageplugin-search-backend-module-catalog-0318--0322-next0)
+  - [`@backstage/plugin-permission-react` (0.5.4 → 0.5.8-next.1)](#backstageplugin-permission-react-054--058-next1)
+  - [`@backstage/plugin-proxy-backend` (0.6.17 → 0.6.21-next.1)](#backstageplugin-proxy-backend-0617--0621-next1)
+  - [`@backstage/plugin-scaffolder-backend-module-azure` (0.2.25 → 0.2.29-next.2)](#backstageplugin-scaffolder-backend-module-azure-0225--0229-next2)
+  - [`@backstage/plugin-scaffolder-backend-module-bitbucket-cloud` (0.3.10 → 0.3.14-next.2)](#backstageplugin-scaffolder-backend-module-bitbucket-cloud-0310--0314-next2)
+  - [`@backstage/plugin-scaffolder-backend-module-bitbucket-server` (0.2.25 → 0.2.29-next.2)](#backstageplugin-scaffolder-backend-module-bitbucket-server-0225--0229-next2)
+  - [`@backstage/plugin-scaffolder-backend-module-confluence-to-markdown` (0.3.25 → 0.3.29-next.2)](#backstageplugin-scaffolder-backend-module-confluence-to-markdown-0325--0329-next2)
+  - [`@backstage/plugin-scaffolder-backend-module-cookiecutter` (0.3.26 → 0.3.30-next.2)](#backstageplugin-scaffolder-backend-module-cookiecutter-0326--0330-next2)
+  - [`@backstage/plugin-scaffolder-backend-module-yeoman` (0.4.25 → 0.4.29-next.1)](#backstageplugin-scaffolder-backend-module-yeoman-0425--0429-next1)
+  - [`@backstage/plugin-scaffolder-node-test-utils` (0.3.14 → 0.3.18-next.1)](#backstageplugin-scaffolder-node-test-utils-0314--0318-next1)
+  - [`@backstage/plugin-search-backend-module-catalog` (0.3.18 → 0.3.22-next.1)](#backstageplugin-search-backend-module-catalog-0318--0322-next1)
   - [`@backstage/plugin-search-backend-module-explore` (0.3.17 → 0.3.21-next.0)](#backstageplugin-search-backend-module-explore-0317--0321-next0)
   - [`@backstage/plugin-search-backend-module-pg` (0.5.58 → 0.5.62-next.0)](#backstageplugin-search-backend-module-pg-0558--0562-next0)
-  - [`@backstage/plugin-search-backend-module-techdocs` (0.4.17 → 0.4.21-next.0)](#backstageplugin-search-backend-module-techdocs-0417--0421-next0)
+  - [`@backstage/plugin-search-backend-module-techdocs` (0.4.17 → 0.4.21-next.1)](#backstageplugin-search-backend-module-techdocs-0417--0421-next1)
   - [`@backstage/plugin-signals-backend` (0.3.18 → 0.3.22-next.0)](#backstageplugin-signals-backend-0318--0322-next0)
   - [`@backstage/plugin-techdocs-common` (0.1.1 → 0.1.3)](#backstageplugin-techdocs-common-011--013)
-  - [`@backstage/plugin-user-settings` (0.9.6 → 0.9.10-next.1)](#backstageplugin-user-settings-096--0910-next1)
-  - [`@backstage/plugin-user-settings-backend` (0.4.6 → 0.4.10-next.0)](#backstageplugin-user-settings-backend-046--0410-next0)
-  - [`@backstage/repo-tools` (0.19.0 → 0.19.4-next.1)](#backstagerepo-tools-0190--0194-next1)
-  - [`@backstage/theme` (0.7.3 → 0.7.4)](#backstagetheme-073--074)
+  - [`@backstage/plugin-user-settings` (0.9.6 → 0.9.10-next.2)](#backstageplugin-user-settings-096--0910-next2)
+  - [`@backstage/plugin-user-settings-backend` (0.4.6 → 0.4.10-next.1)](#backstageplugin-user-settings-backend-046--0410-next1)
+  - [`@backstage/repo-tools` (0.19.0 → 0.19.4-next.2)](#backstagerepo-tools-0190--0194-next2)
+  - [`@backstage/theme` (0.7.3 → 0.7.5-next.0)](#backstagetheme-073--075-next0)
 - [Other minor version bumps](#other-minor-version-bumps)
-  - [`@backstage/app-defaults` (1.7.11 → 1.8.1-next.1)](#backstageapp-defaults-1711--181-next1)
+  - [`@backstage/app-defaults` (1.7.11 → 1.8.1-next.2)](#backstageapp-defaults-1711--181-next2)
   - [`@backstage/backend-app-api` (1.7.3 → 1.9.1-next.0)](#backstagebackend-app-api-173--191-next0)
-  - [`@backstage/backend-test-utils` (1.11.6 → 1.12.1-next.1)](#backstagebackend-test-utils-1116--1121-next1)
-  - [`@backstage/dev-utils` (1.1.26 → 1.2.1-next.1)](#backstagedev-utils-1126--121-next1)
+  - [`@backstage/backend-test-utils` (1.11.6 → 1.13.0-next.2)](#backstagebackend-test-utils-1116--1130-next2)
+  - [`@backstage/dev-utils` (1.1.26 → 1.2.1-next.2)](#backstagedev-utils-1126--121-next2)
   - [`@backstage/errors` (1.3.1 → 1.4.0)](#backstageerrors-131--140)
   - [`@backstage/integration` (2.1.1 → 2.4.0-next.1)](#backstageintegration-211--240-next1)
-  - [`@backstage/integration-react` (1.2.21 → 1.3.1-next.1)](#backstageintegration-react-1221--131-next1)
-  - [`@backstage/plugin-catalog` (2.0.8 → 2.1.1-next.1)](#backstageplugin-catalog-208--211-next1)
+  - [`@backstage/integration-react` (1.2.21 → 1.3.1-next.2)](#backstageintegration-react-1221--131-next2)
+  - [`@backstage/plugin-catalog` (2.0.8 → 2.1.1-next.2)](#backstageplugin-catalog-208--211-next2)
   - [`@backstage/plugin-catalog-common` (1.1.10 → 1.2.2)](#backstageplugin-catalog-common-1110--122)
-  - [`@backstage/plugin-scaffolder` (1.38.2 → 1.41.1-next.1)](#backstageplugin-scaffolder-1382--1411-next1)
-  - [`@backstage/plugin-scaffolder-backend` (4.1.0 → 4.3.2-next.1)](#backstageplugin-scaffolder-backend-410--432-next1)
+  - [`@backstage/plugin-scaffolder` (1.38.2 → 1.41.1-next.2)](#backstageplugin-scaffolder-1382--1411-next2)
+  - [`@backstage/plugin-scaffolder-backend` (4.1.0 → 4.3.2-next.2)](#backstageplugin-scaffolder-backend-410--432-next2)
   - [`@backstage/plugin-scaffolder-common` (2.2.3 → 2.4.1-next.1)](#backstageplugin-scaffolder-common-223--241-next1)
-  - [`@backstage/plugin-search` (1.7.7 → 1.8.1-next.1)](#backstageplugin-search-177--181-next1)
-  - [`@backstage/plugin-search-react` (1.11.7 → 1.12.1-next.1)](#backstageplugin-search-react-1117--1121-next1)
-  - [`@backstage/plugin-techdocs` (1.18.0 → 1.20.1-next.1)](#backstageplugin-techdocs-1180--1201-next1)
+  - [`@backstage/plugin-search` (1.7.7 → 1.8.1-next.2)](#backstageplugin-search-177--181-next2)
+  - [`@backstage/plugin-search-react` (1.11.7 → 1.12.1-next.2)](#backstageplugin-search-react-1117--1121-next2)
+  - [`@backstage/plugin-techdocs` (1.18.0 → 1.20.1-next.2)](#backstageplugin-techdocs-1180--1201-next2)
   - [`@backstage/plugin-techdocs-addons-test-utils` (2.0.8 → 2.1.1-next.1)](#backstageplugin-techdocs-addons-test-utils-208--211-next1)
-  - [`@backstage/plugin-techdocs-backend` (2.2.4 → 2.4.4-next.1)](#backstageplugin-techdocs-backend-224--244-next1)
+  - [`@backstage/plugin-techdocs-backend` (2.2.4 → 2.4.4-next.2)](#backstageplugin-techdocs-backend-224--244-next2)
   - [`@backstage/plugin-techdocs-module-addons-contrib` (1.1.39 → 1.2.1-next.1)](#backstageplugin-techdocs-module-addons-contrib-1139--121-next1)
   - [`@backstage/plugin-techdocs-react` (1.3.14 → 1.5.1-next.1)](#backstageplugin-techdocs-react-1314--151-next1)
-  - [`@backstage/test-utils` (1.7.21 → 1.8.1-next.1)](#backstagetest-utils-1721--181-next1)
+  - [`@backstage/test-utils` (1.7.21 → 1.8.1-next.2)](#backstagetest-utils-1721--181-next2)
   - [`@backstage/version-bridge` (1.0.12 → 1.1.0)](#backstageversion-bridge-1012--110)
   - [`@techdocs/cli` (1.11.4 → 1.15.1-next.1)](#techdocscli-1114--1151-next1)
 - [Other patch version bumps](#other-patch-version-bumps)
@@ -189,14 +201,14 @@ Changes between Backstage 1.54.7 (RHDH 2.1) and Backstage 1.58.0-next.1 (RHDH ne
   - [`@backstage/catalog-model` (1.10.0 → 1.10.3)](#backstagecatalog-model-1100--1103)
   - [`@backstage/config` (1.3.8 → 1.3.11)](#backstageconfig-138--1311)
   - [`@backstage/config-loader` (1.11.2 → 1.11.5)](#backstageconfig-loader-1112--1115)
-  - [`@backstage/core-app-api` (1.20.4 → 1.20.9-next.1)](#backstagecore-app-api-1204--1209-next1)
+  - [`@backstage/core-app-api` (1.20.4 → 1.20.9-next.2)](#backstagecore-app-api-1204--1209-next2)
   - [`@backstage/plugin-search-backend` (2.1.6 → 2.1.10-next.0)](#backstageplugin-search-backend-216--2110-next0)
   - [`@backstage/plugin-search-backend-node` (1.4.7 → 1.4.11-next.0)](#backstageplugin-search-backend-node-147--1411-next0)
 - [Excluded dependency updates](#excluded-dependency-updates)
 
 ## Newly added packages
 
-### `@backstage/cli-module-catalog` (new, [0.2.2-next.0](../../changelogs/@backstage/cli-module-catalog.md#022-next0))
+### `@backstage/cli-module-catalog` (new, [0.2.2-next.1](../../changelogs/@backstage/cli-module-catalog.md#022-next1))
 
 #### 0.2.0
 
@@ -232,7 +244,7 @@ Changes between Backstage 1.54.7 (RHDH 2.1) and Backstage 1.58.0-next.1 (RHDH ne
 
   `@backstage/cli-node` now provides shared parsers for repeatable `key=value` inputs and comma-separated lists.
 
-### `@backstage/cli-module-package-manager-yarn` (new, [0.1.6-next.0](../../changelogs/@backstage/cli-module-package-manager-yarn.md#016-next0))
+### `@backstage/cli-module-package-manager-yarn` (new, [0.1.6-next.1](../../changelogs/@backstage/cli-module-package-manager-yarn.md#016-next1))
 
 #### 0.1.6-next.0
 
@@ -311,7 +323,15 @@ verify-patches` to validate Yarn patch references, local patch files,
   selected Backstage release. The command is included in
   `@backstage/cli-defaults`.
 
-### `@backstage/cli-module-scaffolder` (new, [0.2.2-next.0](../../changelogs/@backstage/cli-module-scaffolder.md#022-next0))
+### `@backstage/cli-module-plugin-analyzer` (new, [0.1.0-next.0](../../changelogs/@backstage/cli-module-plugin-analyzer.md#010-next0))
+
+#### 0.1.0-next.0
+
+##### Minor Changes
+
+- [`7c64d87`](https://github.com/backstage/backstage/commit/7c64d87): Added an opt-in CLI module to measure the eager size of frontend feature entry points and check a repository-wide compressed byte budget with per-package overrides in CI. Over-budget entries show the feature's own size and its largest dependencies, with a representative import path for each traceable dependency. Use `--output json` for a machine-readable report.
+
+### `@backstage/cli-module-scaffolder` (new, [0.2.2-next.1](../../changelogs/@backstage/cli-module-scaffolder.md#022-next1))
 
 #### 0.2.0
 
@@ -347,7 +367,7 @@ verify-patches` to validate Yarn patch references, local patch files,
 
   `@backstage/cli-node` now provides shared parsers for repeatable `key=value` inputs and comma-separated lists.
 
-### `@backstage/cli-module-search` (new, [0.2.2-next.0](../../changelogs/@backstage/cli-module-search.md#022-next0))
+### `@backstage/cli-module-search` (new, [0.2.2-next.1](../../changelogs/@backstage/cli-module-search.md#022-next1))
 
 #### 0.2.0
 
@@ -438,7 +458,7 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`1fba2bb`](https://github.com/backstage/backstage/commit/1fba2bb): Added `TanStackPageRouter` for page-scoped TanStack routing with app-owned history, including `createTanStackPageRouter` and `TanStackPageContent` for plugin-owned route trees; `@tanstack/react-router` and `@tanstack/history` are peer dependencies. See the [1.57 migration notes](https://backstage.io/docs/frontend-system/architecture/migrations#157) for detailed migration steps and the [TanStack page router guide](https://backstage.io/docs/frontend-system/building-plugins/page-routers#use-tanstack-router) for setup, navigation blockers, and custom history requirements.
 
-### `@backstage/plugin-scaffolder-backend-module-workspace-database` (new, [0.1.3-next.0](../../changelogs/@backstage/plugin-scaffolder-backend-module-workspace-database.md#013-next0))
+### `@backstage/plugin-scaffolder-backend-module-workspace-database` (new, [0.1.3-next.1](../../changelogs/@backstage/plugin-scaffolder-backend-module-workspace-database.md#013-next1))
 
 #### 0.1.2
 
@@ -492,7 +512,30 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 ## Breaking changes
 
-### `@backstage/backend-defaults` (0.17.8 → [0.20.0-next.1](../../changelogs/@backstage/backend-defaults.md#0200-next1))
+### `@backstage/backend-defaults` (0.17.8 → [0.20.0-next.2](../../changelogs/@backstage/backend-defaults.md#0200-next2))
+
+#### 0.20.0-next.2
+
+##### Patch Changes
+
+- [`9c800c1`](https://github.com/backstage/backstage/commit/9c800c1): The auth key store and the scheduler now find their database migrations when dependencies are not hoisted, so a backend installed with pnpm without hoisting or with its global virtual store starts again.
+- [`e540019`](https://github.com/backstage/backstage/commit/e540019): Plugin-to-plugin tokens now include an `iss` (issuer) claim set to the external base URL of the issuing plugin. Backends on older versions ignore the claim.
+- [`411a942`](https://github.com/backstage/backstage/commit/411a942): Added an experimental `auth.experimentalUserIdentityProofIssuer` configuration option to the auth backend. When enabled, the limited user tokens that backends send along with on-behalf-of requests include an `iss` (issuer) claim set to the external base URL of the auth backend. Only enable the option once every backend in your deployment has been upgraded to a version of `@backstage/backend-defaults` that supports it, otherwise on-behalf-of requests from backends running older versions will fail.
+
+  User tokens issued by the auth backend also include a `uipc` claim, which lists the claims that make up the limited user token. Backends use it to create limited user tokens for on-behalf-of requests, and fall back to the previous set of claims for user tokens from older auth backends.
+
+- [`8ba64d8`](https://github.com/backstage/backstage/commit/8ba64d8): Tightened how backends fetch signing keys for plugin-to-plugin tokens. The check that a calling plugin publishes signing keys no longer follows redirects, requires a `200` response, and times out after 5 seconds, matching the rules used when fetching the keys themselves. The limit on how often unknown signing keys can trigger a key refresh now applies separately to each key set location, so that tokens from one issuer can't exhaust it for others.
+- [`de7d93e`](https://github.com/backstage/backstage/commit/de7d93e): The scheduler now reports task runs that it aborted according to why it aborted them, instead of treating every error thrown after an abort as a task failure:
+
+  - Runs stopped by a shutdown or a cancellation are no longer logged as errors. Errors that a task throws after being stopped this way are only logged at debug level. Runs stopped by a shutdown are no longer recorded as failed, and cancelled runs are recorded with a cancellation error, for both local and distributed tasks.
+  - Runs that time out are logged as a warning and recorded with a timeout error. This now also applies to tasks that ignore the abort signal and finish after their timeout, which were previously reported as successful.
+  - Task metrics use a new `aborted` result for runs stopped by a shutdown or a cancellation.
+  - Task timeouts longer than about 24 days no longer abort the task almost immediately.
+
+- [`6bd5ba7`](https://github.com/backstage/backstage/commit/6bd5ba7): Fixed the Redis cache store hanging forever after a dropped connection. Connection errors are now reported through the cache error handler, and the store reconnects instead of leaving all later cache calls waiting.
+- [`b7df711`](https://github.com/backstage/backstage/commit/b7df711): Added a `backend.auth.strictIssuerValidation` configuration option. When enabled, backends reject user and plugin tokens unless their issuer exactly matches the external base URL of the issuing plugin, as returned by the discovery service. Enable `auth.experimentalUserIdentityProofIssuer` in the auth backend before enabling this option, since limited user tokens without an issuer are rejected.
+- [`cf9583d`](https://github.com/backstage/backstage/commit/cf9583d): Updated the `tar` dependency to version 8, which fixes a number of security issues in reading and extracting archives. The produced archives are unchanged.
+- [`a93c0fa`](https://github.com/backstage/backstage/commit/a93c0fa): User and plugin token verification warnings now report diagnostics such as verification error codes without logging token contents, including custom claims and delegated user tokens.
 
 #### 0.20.0-next.1
 
@@ -649,7 +692,13 @@ verify-patches` to validate Yarn patch references, local patch files,
 - [`e13e278`](https://github.com/backstage/backstage/commit/e13e278): Updated URL reader allow list matching so configured paths match either the exact path or paths below it at a segment boundary.
 - [`e3b587c`](https://github.com/backstage/backstage/commit/e3b587c): Improve authentication reliability during signing key rotation by performing budgeted JWKS reloads when a newly published key is requested during the remote key set cooldown.
 
-### `@backstage/backend-dynamic-feature-service` (0.8.6 → [0.9.0-next.1](../../changelogs/@backstage/backend-dynamic-feature-service.md#090-next1))
+### `@backstage/backend-dynamic-feature-service` (0.8.6 → [0.9.0-next.2](../../changelogs/@backstage/backend-dynamic-feature-service.md#090-next2))
+
+#### 0.9.0-next.2
+
+##### Patch Changes
+
+- [`c9dc2f4`](https://github.com/backstage/backstage/commit/c9dc2f4): Stopping the dynamic plugin scanner's change tracking now waits for its file watcher to close, and cancels a pending notification of root directory changes, so that subscribers are no longer called after tracking has stopped.
 
 #### 0.9.0-next.1
 
@@ -712,7 +761,7 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`064c2de`](https://github.com/backstage/backstage/commit/064c2de): Updated the Module Federation dependencies to versions that avoid known security vulnerabilities.
 
-### `@backstage/backend-plugin-api` (1.10.0 → [1.12.1-next.1](../../changelogs/@backstage/backend-plugin-api.md#1121-next1))
+### `@backstage/backend-plugin-api` (1.10.0 → [1.12.1-next.2](../../changelogs/@backstage/backend-plugin-api.md#1121-next2))
 
 #### 1.12.1-next.1
 
@@ -785,7 +834,84 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`e956084`](https://github.com/backstage/backstage/commit/e956084): **BREAKING PRODUCERS**: Added an instance ID to the root instance metadata service. Custom implementations and mocks must now provide a globally unique ID that remains stable for the lifetime of the running backend instance.
 
-### `@backstage/cli-module-build` (0.1.7 → [0.2.0-next.0](../../changelogs/@backstage/cli-module-build.md#020-next0))
+### `@backstage/cli` (0.36.5 → [0.37.0-next.1](../../changelogs/@backstage/cli.md#0370-next1))
+
+#### 0.37.0-next.1
+
+##### Minor Changes
+
+- [`925e21f`](https://github.com/backstage/backstage/commit/925e21f): **BREAKING**: Removed `@backstage/cli/config/nodeTransformHooks.mjs`. Load `@backstage/cli/config/nodeTransform.cjs` with `--require` instead of registering that file with `module.register()`.
+
+##### Patch Changes
+
+- [`593d627`](https://github.com/backstage/backstage/commit/593d627): The ESLint configuration created by `@backstage/cli/config/eslint-factory` now loads its shared configs and parser from the dependencies of `@backstage/cli`, and its plugins too when ESLint can't find them from the package being linted, so they no longer need to be hoisted to the root of the repository. ESLint can now load the configuration with strict `node_modules` layouts, such as pnpm without public hoisting, including when it runs outside of `backstage-cli`, for example in an editor.
+- [`20dc8d3`](https://github.com/backstage/backstage/commit/20dc8d3): Updated the ESLint plugins and configs used by the lint configuration to versions that also support ESLint 10: `eslint-plugin-jest` to `^29.17.1`, `eslint-plugin-react-hooks` to `^7.1.1`, and `eslint-config-prettier` to `^10.1.8`. The set of enabled rules is unchanged, and the React Compiler rules from `eslint-plugin-react-hooks` are not turned on, but the newer versions report a few more cases in existing rules, so you may see new lint errors after upgrading. For example, `react-hooks/rules-of-hooks` now reports `use` inside a `try`/`catch` block, and `jest/no-export` now also reports `export *`, `export =`, and files that only contain a `describe`.
+- [`17c05fa`](https://github.com/backstage/backstage/commit/17c05fa): Updated dependency `eslint` to `^8.57.1`.
+
+#### 0.36.9-next.0
+
+##### Patch Changes
+
+- [`928c181`](https://github.com/backstage/backstage/commit/928c181): Added support for CLI modules that register package commands with an `if` condition through `addPackageCommand`.
+
+#### 0.36.8
+
+##### Patch Changes
+
+- [`04a54e2`](https://github.com/backstage/backstage/commit/04a54e2): Switched the compilation target to ES2024, which all supported Node.js versions fully support. Package builds, app bundles, and the backend development server now compile code for ES2024, and the TypeScript `target` and `lib` options in `@backstage/cli/config/tsconfig.json` are set to `ES2024`. This requires TypeScript 5.9 or later, which is now the oldest supported version according to the [versioning policy](https://backstage.io/docs/overview/versioning-policy#typescript-releases).
+
+  The `lib` change allows code to use ES2024 built-in APIs such as `Object.groupBy` and `Promise.withResolvers`. Backstage doesn't include polyfills, so frontend code that uses these APIs needs at least Chrome or Edge 119, Firefox 121, or Safari 17.4.
+
+- [`9120c46`](https://github.com/backstage/backstage/commit/9120c46): Updated dependency `glob` to `^14.0.0`.
+
+#### 0.36.8-next.2
+
+##### Patch Changes
+
+- [`9120c46`](https://github.com/backstage/backstage/commit/9120c46): Updated dependency `glob` to `^14.0.0`.
+
+#### 0.36.8-next.1
+
+##### Patch Changes
+
+- [`04a54e2`](https://github.com/backstage/backstage/commit/04a54e2): Switched the compilation target to ES2024, which all supported Node.js versions fully support. Package builds, app bundles, and the backend development server now compile code for ES2024, and the TypeScript `target` and `lib` options in `@backstage/cli/config/tsconfig.json` are set to `ES2024`. This requires TypeScript 5.9 or later, which is now the oldest supported version according to the [versioning policy](https://backstage.io/docs/overview/versioning-policy#typescript-releases).
+
+  The `lib` change allows code to use ES2024 built-in APIs such as `Object.groupBy` and `Promise.withResolvers`. Backstage doesn't include polyfills, so frontend code that uses these APIs needs at least Chrome or Edge 119, Firefox 121, or Safari 17.4.
+
+#### 0.36.7
+
+##### Patch Changes
+
+- [`933e50e`](https://github.com/backstage/backstage/commit/933e50e): The ESLint configuration for packages with the `common-library` role now reports named imports from `lodash`, such as `import { trimEnd } from 'lodash'`. Common libraries are published with an ESM build, and these imports cause that build to fail when imported from ESM projects in Node.js. Use `import lodash from 'lodash'` instead.
+- [`36e3f24`](https://github.com/backstage/backstage/commit/36e3f24): Updated the test runner to use the latest Jest 30 releases.
+
+#### 0.36.7-next.0
+
+##### Patch Changes
+
+- [`36e3f24`](https://github.com/backstage/backstage/commit/36e3f24): Updated the test runner to use the latest Jest 30 releases.
+
+#### 0.36.6
+
+##### Patch Changes
+
+- [`89743dc`](https://github.com/backstage/backstage/commit/89743dc): Replaced the deprecated dependency used by `repo list-deprecations` with the equivalent TypeScript ESLint rule.
+
+#### 0.36.6-next.1
+
+##### Patch Changes
+
+- [`89743dc`](https://github.com/backstage/backstage/commit/89743dc): Replaced the deprecated dependency used by `repo list-deprecations` with the equivalent TypeScript ESLint rule.
+
+### `@backstage/cli-module-build` (0.1.7 → [0.2.0-next.1](../../changelogs/@backstage/cli-module-build.md#020-next1))
+
+#### 0.2.0-next.1
+
+##### Patch Changes
+
+- [`6cf146d`](https://github.com/backstage/backstage/commit/6cf146d): Added dependencies that these packages used without declaring them, so that they also work with package managers that don't hoist dependencies, such as pnpm: `esbuild` and `eslint` in `@backstage/cli-module-build`, `@typescript-eslint/parser` in `@backstage/cli-module-maintenance`, and `yaml` in `@backstage/cli-module-test-jest`.
+- [`5ccf8f4`](https://github.com/backstage/backstage/commit/5ccf8f4): Fixed `backstage-cli package build` so it compiles TypeScript in `.mts` and `.cts` source files. Previously, TypeScript syntax in these files failed the build.
+- [`cf9583d`](https://github.com/backstage/backstage/commit/cf9583d): Updated the `tar` dependency to version 8, which fixes a number of security issues in reading and extracting archives. The produced archives are unchanged.
 
 #### 0.2.0-next.0
 
@@ -893,6 +1019,105 @@ verify-patches` to validate Yarn patch references, local patch files,
 ##### Patch Changes
 
 - [`b2b7568`](https://github.com/backstage/backstage/commit/b2b7568): Significantly improve the performance of `build-workspace` when packaging many Backstage packages.
+
+### `@backstage/cli-node` (0.3.4 → [0.4.0-next.1](../../changelogs/@backstage/cli-node.md#040-next1))
+
+#### 0.4.0-next.1
+
+##### Minor Changes
+
+- [`925e21f`](https://github.com/backstage/backstage/commit/925e21f): **BREAKING**: `@backstage/cli-node/config/nodeTransformHooks.mjs` no longer exports `resolve` and `load`. The Node.js module transform registers its hooks exclusively with `module.registerHooks()`, and loading it requires that Node.js can `require()` ES modules, which is the default. `--no-require-module` makes the transform fail to load.
+
+##### Patch Changes
+
+- [`c97efda`](https://github.com/backstage/backstage/commit/c97efda): `backstage-cli auth` now keeps its tokens in the system credential store through `@napi-rs/keyring` instead of the archived `keytar` package. `@napi-rs/keyring` ships prebuilt binaries, so installs no longer build `keytar` or print its `fs.R_OK` deprecation warning on Node.js 24. Logins stored by earlier versions keep working on macOS. On Windows and Linux, logins that `keytar` stored aren't read, so run `backstage-cli auth login` again after upgrading. `backstage-cli auth logout` doesn't remove those earlier logins either, so log out before upgrading, or remove them afterwards with Windows Credential Manager or your Secret Service client. Tokens that earlier versions kept in files, because `keytar` couldn't be loaded, move to the credential store the first time they're read. On Linux, tokens go to the Secret Service (for example GNOME Keyring or KDE Wallet), or to files when no Secret Service is available. If `DBUS_SESSION_BUS_ADDRESS` points to a D-Bus session bus that accepts connections but never answers, such as a stale forwarded socket, `backstage-cli` commands that read, save or remove the stored login, including `auth login` and `auth logout`, hang, and neither Ctrl-C nor closing the terminal stops them. End them with `kill -9`, then unset the variable or point it to a working bus.
+
+#### 0.3.7-next.0
+
+##### Patch Changes
+
+- [`928c181`](https://github.com/backstage/backstage/commit/928c181): CLI modules can now register `package` commands with `addPackageCommand` and an optional `if` condition, so that several modules can provide the same command and the right one is chosen for each package. At most one module can provide the command without `if`, which acts as the fallback for packages where no other module is enabled.
+
+#### 0.3.6
+
+##### Patch Changes
+
+- [`4294614`](https://github.com/backstage/backstage/commit/4294614): Commands run through `runCli` now exit with the exit code they set, instead of always exiting with `0` on completion. For example, `catalog validate` and `template dry-run` now exit with a non-zero code when the input is invalid.
+- [`a96b99c`](https://github.com/backstage/backstage/commit/a96b99c): The Node.js module transform now uses the synchronous `module.registerHooks()` API when it is available, which avoids the `module.register()` deprecation warning printed by Node.js 26. On older Node.js versions it continues to use `module.register()`.
+- [`8069934`](https://github.com/backstage/backstage/commit/8069934): Fixed the Node.js module transform loading ES module JavaScript files from packages without a `"type"` field as CommonJS, which broke named imports such as `import { DefaultGithubCredentialsProvider } from '@backstage/integration'` during local development. The format of these files is now detected by Node.js, while TypeScript files in such packages are still treated as CommonJS.
+- [`27b7aaa`](https://github.com/backstage/backstage/commit/27b7aaa): Support loading remote frontend features whose default export is a `FrontendFeatureLoader` and include that feature type in generated package metadata.
+- [`04a54e2`](https://github.com/backstage/backstage/commit/04a54e2): Switched the compilation target to ES2024, which all supported Node.js versions fully support. Package builds, app bundles, and the backend development server now compile code for ES2024, and the TypeScript `target` and `lib` options in `@backstage/cli/config/tsconfig.json` are set to `ES2024`. This requires TypeScript 5.9 or later, which is now the oldest supported version according to the [versioning policy](https://backstage.io/docs/overview/versioning-policy#typescript-releases).
+
+  The `lib` change allows code to use ES2024 built-in APIs such as `Object.groupBy` and `Promise.withResolvers`. Backstage doesn't include polyfills, so frontend code that uses these APIs needs at least Chrome or Edge 119, Firefox 121, or Safari 17.4.
+
+#### 0.3.6-next.2
+
+##### Patch Changes
+
+- [`8069934`](https://github.com/backstage/backstage/commit/8069934): Fixed the Node.js module transform loading ES module JavaScript files from packages without a `"type"` field as CommonJS, which broke named imports such as `import { DefaultGithubCredentialsProvider } from '@backstage/integration'` during local development. The format of these files is now detected by Node.js, while TypeScript files in such packages are still treated as CommonJS.
+
+#### 0.3.6-next.1
+
+##### Patch Changes
+
+- [`a96b99c`](https://github.com/backstage/backstage/commit/a96b99c): The Node.js module transform now uses the synchronous `module.registerHooks()` API when it is available, which avoids the `module.register()` deprecation warning printed by Node.js 26. On older Node.js versions it continues to use `module.register()`.
+- [`04a54e2`](https://github.com/backstage/backstage/commit/04a54e2): Switched the compilation target to ES2024, which all supported Node.js versions fully support. Package builds, app bundles, and the backend development server now compile code for ES2024, and the TypeScript `target` and `lib` options in `@backstage/cli/config/tsconfig.json` are set to `ES2024`. This requires TypeScript 5.9 or later, which is now the oldest supported version according to the [versioning policy](https://backstage.io/docs/overview/versioning-policy#typescript-releases).
+
+  The `lib` change allows code to use ES2024 built-in APIs such as `Object.groupBy` and `Promise.withResolvers`. Backstage doesn't include polyfills, so frontend code that uses these APIs needs at least Chrome or Edge 119, Firefox 121, or Safari 17.4.
+
+#### 0.3.6-next.0
+
+##### Patch Changes
+
+- [`4294614`](https://github.com/backstage/backstage/commit/4294614): Commands run through `runCli` now exit with the exit code they set, instead of always exiting with `0` on completion. For example, `catalog validate` and `template dry-run` now exit with a non-zero code when the input is invalid.
+
+#### 0.3.5
+
+##### Patch Changes
+
+- [`3d6721d`](https://github.com/backstage/backstage/commit/3d6721d): Add intent-based CLI modules for catalog, scaffolder, and search.
+
+  New modules provide domain-oriented subcommands that talk directly to the corresponding plugins' REST APIs:
+
+  - `@backstage/cli-module-catalog`: `catalog list`, `catalog get`, `catalog validate`, `catalog register`, `catalog unregister`
+  - `@backstage/cli-module-scaffolder`: `template list`, `template execute`, `template dry-run`
+  - `@backstage/cli-module-search`: `search`, `docs search`
+
+  The commands take their main input as a positional argument: an entity or template reference, a file path (or `-` for standard input) for `catalog validate` and `template dry-run`, a URL for `catalog register`, and the search terms for `search` and `docs search`. Repeatable `key=value` flags are used for filters, template values, and secrets, and comma-separated lists for `--fields`. Unknown flags are rejected.
+
+  The commands that list results, `catalog list`, `template list`, `search`, and `docs search`, support `--output human` (the default) or `--output json`, along with `--limit` and `--cursor` for paging. Each command prints a single page. Human output shows how many results were shown and, when more are available, prints the `--cursor` value to continue from. All other commands always print JSON. `catalog validate` checks every entity in a multi-document YAML file and prints a JSON array with one result per entity. `catalog validate` and `template dry-run` exit with a non-zero code when the input is invalid, while connection and authentication problems are reported as errors.
+
+  `@backstage/cli-node` now provides shared parsers for repeatable `key=value` inputs and comma-separated lists.
+
+- [`7c6ab3d`](https://github.com/backstage/backstage/commit/7c6ab3d): Commands run through `runCli` now wait for `stdout` and `stderr` to be flushed before exiting, so large command output is no longer truncated on platforms where writes to `stdout` and `stderr` are asynchronous.
+- [`6dc6bc6`](https://github.com/backstage/backstage/commit/6dc6bc6): Fixed CLIs created with `runCli` silently exiting when the root or a command group is invoked without a subcommand. They now display help for that level and complete successfully.
+
+  Help output now lists groups and commands in separate, alphabetically sorted sections. Group previews adapt to the terminal width, using 80 columns when unavailable. Nested groups expand breadth-first when space permits; unexpanded groups retain a trailing slash and truncated previews end in an ellipsis.
+
+#### 0.3.5-next.1
+
+##### Patch Changes
+
+- [`7c6ab3d`](https://github.com/backstage/backstage/commit/7c6ab3d): Commands run through `runCli` now wait for `stdout` and `stderr` to be flushed before exiting, so large command output is no longer truncated on platforms where writes to `stdout` and `stderr` are asynchronous.
+- [`6dc6bc6`](https://github.com/backstage/backstage/commit/6dc6bc6): Fixed CLIs created with `runCli` silently exiting when the root or a command group is invoked without a subcommand. They now display help for that level and complete successfully.
+
+  Help output now lists groups and commands in separate, alphabetically sorted sections. Group previews adapt to the terminal width, using 80 columns when unavailable. Nested groups expand breadth-first when space permits; unexpanded groups retain a trailing slash and truncated previews end in an ellipsis.
+
+#### 0.3.5-next.0
+
+##### Patch Changes
+
+- [`3d6721d`](https://github.com/backstage/backstage/commit/3d6721d): Add intent-based CLI modules for catalog, scaffolder, and search.
+
+  New modules provide domain-oriented subcommands that talk directly to the corresponding plugins' REST APIs:
+
+  - `@backstage/cli-module-catalog`: `catalog list`, `catalog get`, `catalog validate`, `catalog register`, `catalog unregister`
+  - `@backstage/cli-module-scaffolder`: `template list`, `template execute`, `template dry-run`
+  - `@backstage/cli-module-search`: `search`, `docs search`
+
+  The commands support human-readable and JSON output, positional entity and template references, repeatable `key=value` filters and inputs, comma-separated fields and search types, and file-based catalog entity and template input.
+
+  `@backstage/cli-node` now provides shared parsers for repeatable `key=value` inputs and comma-separated lists.
 
 ### `@backstage/connections` (0.3.0 → [0.5.0-next.0](../../changelogs/@backstage/connections.md#050-next0))
 
@@ -1030,6 +1255,49 @@ verify-patches` to validate Yarn patch references, local patch files,
   Deprecated `withApis`. Wrap class components in a function component that uses `useApi` instead.
 
 - [`e3d50c4`](https://github.com/backstage/backstage/commit/e3d50c4): Updated `useApp` to support the new icons API. Its `getSystemIcon` and `getSystemIcons` methods continue to return icon components.
+
+### `@backstage/eslint-plugin` (0.3.2 → [0.4.0-next.0](../../changelogs/@backstage/eslint-plugin.md#040-next0))
+
+#### 0.4.0-next.0
+
+##### Minor Changes
+
+- [`17c05fa`](https://github.com/backstage/backstage/commit/17c05fa): **BREAKING**: The plugin now requires ESLint 8.57.1 or later.
+
+  Added support for the ESLint flat config format, which also makes the plugin work with ESLint 9 and 10. Use the new `flat/recommended` config in your `eslint.config.js`:
+
+  ```js
+  const backstage = require('@backstage/eslint-plugin');
+
+  module.exports = [backstage.configs['flat/recommended']];
+  ```
+
+  The `recommended` config for the legacy `.eslintrc` format is unchanged.
+
+#### 0.3.4
+
+##### Patch Changes
+
+- [`1892d2f`](https://github.com/backstage/backstage/commit/1892d2f): chore(deps): bump `minimatch` from 10.2.6 to 11.0.1
+- [`245d9e3`](https://github.com/backstage/backstage/commit/245d9e3): Internal changes for TypeScript 7 compatibility. The rules work the same as before.
+
+#### 0.3.4-next.1
+
+##### Patch Changes
+
+- [`1892d2f`](https://github.com/backstage/backstage/commit/1892d2f): chore(deps): bump `minimatch` from 10.2.6 to 11.0.1
+
+#### 0.3.4-next.0
+
+##### Patch Changes
+
+- [`245d9e3`](https://github.com/backstage/backstage/commit/245d9e3): Internal changes for TypeScript 7 compatibility. The rules work the same as before.
+
+#### 0.3.3
+
+##### Patch Changes
+
+- [`914101d`](https://github.com/backstage/backstage/commit/914101d): The `no-mixed-plugin-imports` rule now also applies when the repository is checked out below a directory whose name starts with a dot, such as `~/.worktrees/my-repo`. Before, it silently reported nothing in such locations, because `includedFiles` was matched only against the absolute file path. Patterns are now matched against the path relative to the package directory as well.
 
 ### `@backstage/filter-predicates` (0.1.4 → [0.2.1](../../changelogs/@backstage/filter-predicates.md#021))
 
@@ -1303,7 +1571,13 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`024c0ef`](https://github.com/backstage/backstage/commit/024c0ef): Updated internal type imports to avoid circular declaration chunks in package builds.
 
-### `@backstage/frontend-test-utils` (0.6.3 → [1.0.1-next.1](../../changelogs/@backstage/frontend-test-utils.md#101-next1))
+### `@backstage/frontend-test-utils` (0.6.3 → [1.0.1-next.2](../../changelogs/@backstage/frontend-test-utils.md#101-next2))
+
+#### 1.0.1-next.2
+
+##### Patch Changes
+
+- [`1dd1e39`](https://github.com/backstage/backstage/commit/1dd1e39): Added `react-router-dom` (`^6.30.2`) as a peer dependency. Their dependencies already required it from the app, and declaring it lets package managers that don't hoist dependencies, such as pnpm, pass the app's copy on.
 
 #### 1.0.1-next.0
 
@@ -1477,7 +1751,14 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`279fdf6`](https://github.com/backstage/backstage/commit/279fdf6): Declared the DOM Testing Library dependency required by React Testing Library.
 
-### `@backstage/plugin-app` (0.5.2 → [0.6.2-next.1](../../changelogs/@backstage/plugin-app.md#062-next1))
+### `@backstage/plugin-app` (0.5.2 → [0.6.2-next.2](../../changelogs/@backstage/plugin-app.md#062-next2))
+
+#### 0.6.2-next.2
+
+##### Patch Changes
+
+- [`96b9610`](https://github.com/backstage/backstage/commit/96b9610): Declared runtime dependencies that were only available through hoisting, so these packages work with package managers that don't hoist dependencies, such as pnpm: `@remix-run/router` in `@backstage/plugin-app`, and `@babel/runtime`, `@codemirror/state` and `@codemirror/theme-one-dark` in `@backstage/plugin-scaffolder`, which `@uiw/react-codemirror` needs.
+- [`093ceb5`](https://github.com/backstage/backstage/commit/093ceb5): Fixed the app remounting when it is finalized after sign-in. App root wrappers and everything below them mounted twice, so their effects, such as data fetching, ran twice during startup.
 
 #### 0.6.2-next.1
 
@@ -1625,7 +1906,23 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`40838dc`](https://github.com/backstage/backstage/commit/40838dc): Added an extension boundary around custom navigation content.
 
-### `@backstage/plugin-auth-backend` (0.30.0 → [0.31.2-next.1](../../changelogs/@backstage/plugin-auth-backend.md#0312-next1))
+### `@backstage/plugin-auth-backend` (0.30.0 → [0.32.0-next.2](../../changelogs/@backstage/plugin-auth-backend.md#0320-next2))
+
+#### 0.32.0-next.2
+
+##### Minor Changes
+
+- [`473953b`](https://github.com/backstage/backstage/commit/473953b): **BREAKING** An OpenID code exchange now returns a separate `id_token` with the client ID as its audience and the original nonce if supplied. If your client uses `id_token` to call Backstage APIs, use `access_token` instead. A code exchange with a scope that excludes `openid` now omits `id_token`. If you need an ID token, request the `openid` scope.
+
+  **BREAKING** The auth backend now fails to start if a static client uses the ID `backstage`. Rename that client in both the Backstage configuration and the client application before upgrading.
+
+##### Patch Changes
+
+- [`411a942`](https://github.com/backstage/backstage/commit/411a942): Added an experimental `auth.experimentalUserIdentityProofIssuer` configuration option to the auth backend. When enabled, the limited user tokens that backends send along with on-behalf-of requests include an `iss` (issuer) claim set to the external base URL of the auth backend. Only enable the option once every backend in your deployment has been upgraded to a version of `@backstage/backend-defaults` that supports it, otherwise on-behalf-of requests from backends running older versions will fail.
+
+  User tokens issued by the auth backend also include a `uipc` claim, which lists the claims that make up the limited user token. Backends use it to create limited user tokens for on-behalf-of requests, and fall back to the previous set of claims for user tokens from older auth backends.
+
+- [`2dcc5be`](https://github.com/backstage/backstage/commit/2dcc5be): The auth backend now asks the discovery service for its external base URL each time it issues a token or serves its OpenID Connect metadata, instead of once at startup. Tokens and metadata therefore follow a discovery service whose URLs change over time. Setups with a fixed URL are unaffected.
 
 #### 0.31.2-next.1
 
@@ -1701,7 +1998,7 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`08c5d9b`](https://github.com/backstage/backstage/commit/08c5d9b): Fixed inconsistent URL pattern matching in token revocation.
 
-### `@backstage/plugin-auth-backend-module-atlassian-provider` (0.4.18 → [0.5.2-next.0](../../changelogs/@backstage/plugin-auth-backend-module-atlassian-provider.md#052-next0))
+### `@backstage/plugin-auth-backend-module-atlassian-provider` (0.4.18 → [0.5.2-next.1](../../changelogs/@backstage/plugin-auth-backend-module-atlassian-provider.md#052-next1))
 
 #### 0.5.0
 
@@ -1709,7 +2006,13 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`d7cd08b`](https://github.com/backstage/backstage/commit/d7cd08b): **BREAKING**: Removed the `usernameMatchingUserEntityName` sign-in resolver, along with the `atlassianSignInResolvers` export that only contained it. Atlassian user profiles do not contain a username, so the resolver could never work in an Atlassian environment anyway. Use the `emailMatchingUserEntityProfileEmail` or `emailLocalPartMatchingUserEntityName` resolvers instead.
 
-### `@backstage/plugin-auth-backend-module-aws-alb-provider` (0.4.19 → [0.5.0-next.0](../../changelogs/@backstage/plugin-auth-backend-module-aws-alb-provider.md#050-next0))
+### `@backstage/plugin-auth-backend-module-aws-alb-provider` (0.4.19 → [0.5.0-next.1](../../changelogs/@backstage/plugin-auth-backend-module-aws-alb-provider.md#050-next1))
+
+#### 0.5.0-next.1
+
+##### Patch Changes
+
+- This provider now requires Zod 4.2 or later for its sign-in resolver option schemas. Existing sign-in resolver configuration in `app-config.yaml` stays the same.
 
 #### 0.5.0-next.0
 
@@ -1729,7 +2032,13 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`918ca98`](https://github.com/backstage/backstage/commit/918ca98): Updated dependency `jose` to `^6.1.0`. Existing ES256 token issuance and verification are unchanged. ML-DSA algorithms can be used when the runtime supports them.
 
-### `@backstage/plugin-auth-backend-module-cloudflare-access-provider` (0.4.18 → [0.5.4-next.1](../../changelogs/@backstage/plugin-auth-backend-module-cloudflare-access-provider.md#054-next1))
+### `@backstage/plugin-auth-backend-module-cloudflare-access-provider` (0.4.18 → [0.5.4-next.2](../../changelogs/@backstage/plugin-auth-backend-module-cloudflare-access-provider.md#054-next2))
+
+#### 0.5.4-next.2
+
+##### Patch Changes
+
+- This provider now requires Zod 4.2 or later for its sign-in resolver option schemas. Existing sign-in resolver configuration in `app-config.yaml` stays the same.
 
 #### 0.5.4-next.1
 
@@ -1769,7 +2078,48 @@ verify-patches` to validate Yarn patch references, local patch files,
         audience: ${AUTH_CFACCESS_AUDIENCE}
   ```
 
-### `@backstage/plugin-catalog-backend` (3.9.1 → [4.0.7-next.1](../../changelogs/@backstage/plugin-catalog-backend.md#407-next1))
+### `@backstage/plugin-auth-node` (0.7.5 → [0.8.0-next.1](../../changelogs/@backstage/plugin-auth-node.md#080-next1))
+
+#### 0.8.0-next.1
+
+##### Minor Changes
+
+- [`1d25a94`](https://github.com/backstage/backstage/commit/1d25a94): **BREAKING**: Sign-in resolver factory option schemas must validate synchronously via Standard Schema and provide draft-07 metadata via Standard JSON Schema. If you author a resolver with Zod, use `zod@^4.2.0` and import `z` from `zod`. Existing sign-in resolver configuration in `app-config.yaml` stays the same.
+
+#### 0.7.8
+
+##### Patch Changes
+
+- [`918ca98`](https://github.com/backstage/backstage/commit/918ca98): Updated dependency `jose` to `^6.1.0`. Existing ES256 token issuance and verification are unchanged. ML-DSA algorithms can be used when the runtime supports them.
+
+#### 0.7.8-next.0
+
+##### Patch Changes
+
+- [`918ca98`](https://github.com/backstage/backstage/commit/918ca98): Updated dependency `jose` to `^6.1.0`. Existing ES256 token issuance and verification are unchanged. ML-DSA algorithms can be used when the runtime supports them.
+
+#### 0.7.7
+
+##### Patch Changes
+
+- [`9724edd`](https://github.com/backstage/backstage/commit/9724edd): Hardened return URL validation in the OAuth redirect flow. Failed sign-in attempts now return to the configured app URL with the error message, including when the return URL is invalid.
+
+#### 0.7.6
+
+##### Patch Changes
+
+- [`507e65a`](https://github.com/backstage/backstage/commit/507e65a): OAuth profile normalization now respects matching negative email verification information supplied by the provider.
+
+### `@backstage/plugin-catalog-backend` (3.9.1 → [4.0.7-next.2](../../changelogs/@backstage/plugin-catalog-backend.md#407-next2))
+
+#### 4.0.7-next.2
+
+##### Patch Changes
+
+- [`bc0e08e`](https://github.com/backstage/backstage/commit/bc0e08e): Deleting an entity now leaves an internal tombstone in place of its published row, as groundwork for future catalog change tracking. Deleted entities still disappear from all catalog APIs, but only once the deletion has been processed in the background, usually within seconds, rather than immediately. An entity that is deleted and later created again still gets a new `metadata.uid`.
+- [`c95b71c`](https://github.com/backstage/backstage/commit/c95b71c): Made stitching of entities with very many relations or search rows much faster on PostgreSQL. It no longer depends on sorts in the database collation, which could take tens of seconds per stitch for an entity with a hundred thousand relations or more.
+
+  Relations in stitched entities are now ordered by plain code unit comparison on every database, instead of by the database collation. Where this changes the order of an entity's relations, that entity is written once more on its next stitch.
 
 #### 4.0.7-next.1
 
@@ -1948,7 +2298,7 @@ verify-patches` to validate Yarn patch references, local patch files,
 - [`fda0ef1`](https://github.com/backstage/backstage/commit/fda0ef1): Correct catalog property permission matching.
 - [`e363ae2`](https://github.com/backstage/backstage/commit/e363ae2): Allowed location type restrictions are now applied consistently during catalog processing.
 
-### `@backstage/plugin-catalog-backend-module-incremental-ingestion` (0.7.15 → [0.9.2-next.1](../../changelogs/@backstage/plugin-catalog-backend-module-incremental-ingestion.md#092-next1))
+### `@backstage/plugin-catalog-backend-module-incremental-ingestion` (0.7.15 → [0.9.2-next.2](../../changelogs/@backstage/plugin-catalog-backend-module-incremental-ingestion.md#092-next2))
 
 #### 0.9.1
 
@@ -1999,7 +2349,7 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`305e2f7`](https://github.com/backstage/backstage/commit/305e2f7): **BREAKING**: The incremental ingestion administrative routes now enforce separate read and manage permissions. Installations with custom permission policies must add decisions for the new permissions.
 
-### `@backstage/plugin-catalog-backend-module-ldap` (0.12.8 → [0.13.1-next.0](../../changelogs/@backstage/plugin-catalog-backend-module-ldap.md#0131-next0))
+### `@backstage/plugin-catalog-backend-module-ldap` (0.12.8 → [0.13.1-next.1](../../changelogs/@backstage/plugin-catalog-backend-module-ldap.md#0131-next1))
 
 #### 0.13.0
 
@@ -2046,7 +2396,13 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`736d84e`](https://github.com/backstage/backstage/commit/736d84e): Use locale-insensitive Unicode casing for consistent string handling across environments.
 
-### `@backstage/plugin-catalog-react` (3.2.2 → [4.0.1-next.1](../../changelogs/@backstage/plugin-catalog-react.md#401-next1))
+### `@backstage/plugin-catalog-react` (3.2.2 → [4.0.1-next.2](../../changelogs/@backstage/plugin-catalog-react.md#401-next2))
+
+#### 4.0.1-next.2
+
+##### Patch Changes
+
+- [`bc202d5`](https://github.com/backstage/backstage/commit/bc202d5): Fixed published type declarations that imported packages not declared as dependencies, which could fail to resolve with package managers that don't hoist dependencies, such as pnpm.
 
 #### 4.0.1-next.1
 
@@ -2150,7 +2506,123 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`70fd46d`](https://github.com/backstage/backstage/commit/70fd46d): **BREAKING** Webhook events modules now require a webhook secret by default. Requests to the `/api/events/http/github`, `/api/events/http/gitlab`, and `/api/events/http/azureDevOps` endpoints are rejected with HTTP 403 when no webhook secret is configured, instead of being accepted without validation. To continue accepting unauthenticated events, for example in development environments, set the module's new `dangerouslyAllowUnauthenticatedEvents` option to `true`. In addition, the `createGitlabTokenValidator` function from `@backstage/plugin-events-backend-module-gitlab` now requires a `logger` argument.
 
-### `@backstage/plugin-kubernetes-react` (0.5.23 → [0.6.3-next.1](../../changelogs/@backstage/plugin-kubernetes-react.md#063-next1))
+### `@backstage/plugin-kubernetes-backend` (0.21.10 → [0.22.0-next.1](../../changelogs/@backstage/plugin-kubernetes-backend.md#0220-next1))
+
+#### 0.22.0-next.1
+
+##### Minor Changes
+
+- [`c6af8ac`](https://github.com/backstage/backstage/commit/c6af8ac): Added audit logging for kubernetes-backend routes. The plugin now emits auditor events for cluster list, cluster proxy, entity workload queries, custom resource queries, and the deprecated services endpoint. Administrators can filter audit logs by `eventId` values `cluster-fetch` and `resource-fetch`, and by `queryType` in event metadata.
+
+  **BREAKING**: `KubernetesProxyOptions` now requires `AuditorService`.
+
+#### 0.21.16-next.0
+
+##### Patch Changes
+
+- [`c60748e`](https://github.com/backstage/backstage/commit/c60748e): Resource types that return a 404 from the Kubernetes API (for example, custom resource definitions not installed on a cluster) are now silently skipped instead of surfacing as errors in the UI. Other error codes (401, 403, 5xx) continue to be reported normally.
+
+#### 0.21.15
+
+##### Patch Changes
+
+- Bumped version to account for a patch release.
+
+#### 0.21.13
+
+##### Patch Changes
+
+- [`68abde4`](https://github.com/backstage/backstage/commit/68abde4): Allow AWS Kubernetes clusters to select credentials from a configured AWS account without assuming another role. Set `kubernetes.io/aws-account-id` in the cluster's auth metadata to use that account's credentials directly, including credentials obtained through web identity federation.
+- [`0915584`](https://github.com/backstage/backstage/commit/0915584): Kubernetes proxy: stop forwarding the caller's `Authorization` and `Cookie` headers to the target cluster. Upstream requests now carry only credentials from the configured auth strategy or the `Backstage-Kubernetes-Authorization` header.
+
+#### 0.21.13-next.1
+
+##### Patch Changes
+
+- [`68abde4`](https://github.com/backstage/backstage/commit/68abde4): Allow AWS Kubernetes clusters to select credentials from a configured AWS account without assuming another role. Set `kubernetes.io/aws-account-id` in the cluster's auth metadata to use that account's credentials directly, including credentials obtained through web identity federation.
+
+#### 0.21.12
+
+##### Patch Changes
+
+- [`66f8cf8`](https://github.com/backstage/backstage/commit/66f8cf8): Replace deprecated `createPermissionIntegrationRouter` API call with `permissionsRegistry`
+- [`b3292fc`](https://github.com/backstage/backstage/commit/b3292fc): Declare the existing per-cluster `assumeRole` and `externalId` options in the configuration schema so schema-generated configuration forms can expose AWS IAM role authentication settings. External IDs are marked as secrets.
+
+#### 0.21.12-next.2
+
+##### Patch Changes
+
+- [`b3292fc`](https://github.com/backstage/backstage/commit/b3292fc): Declare the existing per-cluster `assumeRole` and `externalId` options in the configuration schema so schema-generated configuration forms can expose AWS IAM role authentication settings. External IDs are marked as secrets.
+
+#### 0.21.11
+
+##### Patch Changes
+
+- [`736d84e`](https://github.com/backstage/backstage/commit/736d84e): Use locale-insensitive Unicode casing for consistent string handling across environments.
+- [`1d7b704`](https://github.com/backstage/backstage/commit/1d7b704): Reject unsupported service account authentication in catalog-provided cluster definitions.
+- [`b11c9b4`](https://github.com/backstage/backstage/commit/b11c9b4): Improved entity resolution on the deprecated services endpoint.
+- [`5268d63`](https://github.com/backstage/backstage/commit/5268d63): Migrated tests from MSW v1 to MSW v2.
+- [`ad8f2a8`](https://github.com/backstage/backstage/commit/ad8f2a8): Added actions to get kubernetes clusters and entity resources
+- [`28bdf75`](https://github.com/backstage/backstage/commit/28bdf75): Improved handling of Kubernetes resource response data.
+- [`97a7e8e`](https://github.com/backstage/backstage/commit/97a7e8e): The catalog cluster locator now validates Kubernetes API server URLs to block SSRF targets (non-public addresses, cloud metadata endpoints, and non-HTTPS URLs by default). Operators may list trusted hostnames in `dangerouslyAllowClusterUrls` on the catalog locator method to permit HTTP or non-public addresses for those hosts only (for example local minikube). Catalog entities cannot use the `serviceAccount` auth provider, cannot enable TLS verification skipping unless `dangerouslyAllowSkipTLSVerify` is set on the locator method, and only permitted annotations are passed through as auth metadata. Kubernetes API fetches no longer follow HTTP redirects automatically.
+- [`d9a57de`](https://github.com/backstage/backstage/commit/d9a57de): Add `KubernetesWatcher` interface for streaming Kubernetes resource changes via an async iterator. The watcher is separated from `KubernetesFetcher` because watching is a long-lived streaming connection that only works with server-side auth providers. Watch supports all event types (ADDED, MODIFIED, DELETED, BOOKMARK, ERROR) with errors yielded as data rather than thrown.
+
+#### 0.21.11-next.2
+
+##### Patch Changes
+
+- [`5268d63`](https://github.com/backstage/backstage/commit/5268d63): Migrated tests from MSW v1 to MSW v2.
+- [`97a7e8e`](https://github.com/backstage/backstage/commit/97a7e8e): The catalog cluster locator now validates Kubernetes API server URLs to block SSRF targets (non-public addresses, cloud metadata endpoints, and non-HTTPS URLs by default). Operators may list trusted hostnames in `dangerouslyAllowClusterUrls` on the catalog locator method to permit HTTP or non-public addresses for those hosts only (for example local minikube). Catalog entities cannot use the `serviceAccount` auth provider, cannot enable TLS verification skipping unless `dangerouslyAllowSkipTLSVerify` is set on the locator method, and only permitted annotations are passed through as auth metadata. Kubernetes API fetches no longer follow HTTP redirects automatically.
+
+#### 0.21.11-next.1
+
+##### Patch Changes
+
+- [`1d7b704`](https://github.com/backstage/backstage/commit/1d7b704): Reject unsupported service account authentication in catalog-provided cluster definitions.
+- [`28bdf75`](https://github.com/backstage/backstage/commit/28bdf75): Improved handling of Kubernetes resource response data.
+
+### `@backstage/plugin-kubernetes-node` (0.4.7 → [0.4.11-next.1](../../changelogs/@backstage/plugin-kubernetes-node.md#0411-next1))
+
+#### 0.4.11-next.1
+
+##### Patch Changes
+
+- [`ccf47c0`](https://github.com/backstage/backstage/commit/ccf47c0): **BREAKING**: The `catalogRelation` service locator now matches catalog-sourced clusters by the full entity ref of their `kubernetes-cluster` resource, instead of assuming the resource lives in the component's namespace. This fixes clusters in other namespaces not being found and same-named clusters being mixed up.
+
+  This only affects components whose `dependsOn` relation points to a cluster in a different namespace using a short ref, for example `resource:prod` from a component in `team-a` for a cluster in `default`. Update these to the full ref, such as `resource:default/prod`. Setups where components and clusters share a namespace, including everything in `default`, and clusters not sourced from the catalog are unaffected.
+
+  `ClusterDetails` gains an optional `entityRef` field.
+
+#### 0.4.8
+
+##### Patch Changes
+
+- [`5268d63`](https://github.com/backstage/backstage/commit/5268d63): Migrated tests from MSW v1 to MSW v2.
+- [`d9a57de`](https://github.com/backstage/backstage/commit/d9a57de): Add `KubernetesWatcher` interface for streaming Kubernetes resource changes via an async iterator. The watcher is separated from `KubernetesFetcher` because watching is a long-lived streaming connection that only works with server-side auth providers. Watch supports all event types (ADDED, MODIFIED, DELETED, BOOKMARK, ERROR) with errors yielded as data rather than thrown.
+
+#### 0.4.8-next.2
+
+##### Patch Changes
+
+- [`5268d63`](https://github.com/backstage/backstage/commit/5268d63): Migrated tests from MSW v1 to MSW v2.
+
+#### 0.4.8-next.0
+
+##### Patch Changes
+
+- [`d9a57de`](https://github.com/backstage/backstage/commit/d9a57de): Add `KubernetesWatcher` interface for streaming Kubernetes resource changes via an async iterator. The watcher is separated from `KubernetesFetcher` because watching is a long-lived streaming connection that only works with server-side auth providers. Watch supports all event types (ADDED, MODIFIED, DELETED, BOOKMARK, ERROR) with errors yielded as data rather than thrown.
+
+### `@backstage/plugin-kubernetes-react` (0.5.23 → [0.7.0-next.2](../../changelogs/@backstage/plugin-kubernetes-react.md#070-next2))
+
+#### 0.7.0-next.2
+
+##### Minor Changes
+
+- [`98a1dda`](https://github.com/backstage/backstage/commit/98a1dda): Add Microsoft Entra ID auth provider supporting custom Enterprise App scope
+
+##### Patch Changes
+
+- [`bc202d5`](https://github.com/backstage/backstage/commit/bc202d5): Fixed published type declarations that imported packages not declared as dependencies, which could fail to resolve with package managers that don't hoist dependencies, such as pnpm.
 
 #### 0.6.2
 
@@ -2194,7 +2666,7 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`83f34f2`](https://github.com/backstage/backstage/commit/83f34f2): The pod exec terminal now loads `@xterm/xterm` and its stylesheet when a terminal is opened, instead of including them in the initial bundle.
 
-### `@backstage/plugin-scaffolder-backend-module-gcp` (0.2.24 → [0.3.1-next.1](../../changelogs/@backstage/plugin-scaffolder-backend-module-gcp.md#031-next1))
+### `@backstage/plugin-scaffolder-backend-module-gcp` (0.2.24 → [0.3.1-next.2](../../changelogs/@backstage/plugin-scaffolder-backend-module-gcp.md#031-next2))
 
 #### 0.3.0
 
@@ -2224,7 +2696,7 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`e95b649`](https://github.com/backstage/backstage/commit/e95b649): Added new config path `scaffolder.taskRecovery.gcsBucket.name` for GCS workspace provider. The previous `EXPERIMENTAL_workspaceSerializationGcpBucketName` config is still supported as a fallback. Workspace upload failures are now propagated so that a task does not record a completed step without its corresponding workspace.
 
-### `@backstage/plugin-scaffolder-backend-module-github` (0.9.13 → [0.10.5-next.1](../../changelogs/@backstage/plugin-scaffolder-backend-module-github.md#0105-next1))
+### `@backstage/plugin-scaffolder-backend-module-github` (0.9.13 → [0.10.5-next.2](../../changelogs/@backstage/plugin-scaffolder-backend-module-github.md#0105-next2))
 
 #### 0.10.4
 
@@ -2256,7 +2728,7 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`bbba6b5`](https://github.com/backstage/backstage/commit/bbba6b5): Added support for requiring user-provided credentials for GitHub mutation actions when `scaffolder.requireScmUserCredentials` is enabled.
 
-### `@backstage/plugin-scaffolder-backend-module-sentry` (0.3.7 → [0.4.3-next.0](../../changelogs/@backstage/plugin-scaffolder-backend-module-sentry.md#043-next0))
+### `@backstage/plugin-scaffolder-backend-module-sentry` (0.3.7 → [0.4.3-next.1](../../changelogs/@backstage/plugin-scaffolder-backend-module-sentry.md#043-next1))
 
 #### 0.4.0
 
@@ -2307,7 +2779,13 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`b11c9b4`](https://github.com/backstage/backstage/commit/b11c9b4): Fixed a bug where an empty document type list could result in querying all indices instead of returning empty results.
 
-### `@backstage/plugin-techdocs-node` (1.15.4 → [2.3.1-next.1](../../changelogs/@backstage/plugin-techdocs-node.md#231-next1))
+### `@backstage/plugin-techdocs-node` (1.15.4 → [2.3.1-next.2](../../changelogs/@backstage/plugin-techdocs-node.md#231-next2))
+
+#### 2.3.1-next.2
+
+##### Patch Changes
+
+- [`f3efb83`](https://github.com/backstage/backstage/commit/f3efb83): Updated the default TechDocs container image to `spotify/techdocs:v1.3.0`, which includes `mkdocs-techdocs-core` v2.
 
 #### 2.3.0
 
@@ -2599,7 +3077,15 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`4bbc7a9`](https://github.com/backstage/backstage/commit/4bbc7a9): Removed explicit support for React 17: the peer dependency range for `react`, `react-dom` and `@types/react` is now `^18.0.0`. React 17 is no longer tested or guaranteed to work, although it may continue to work in some cases. See the [migration guide](https://backstage.io/docs/frontend-system/architecture/migrations#157).
 
-### `@backstage/plugin-scaffolder-node` (0.13.6 → [1.0.2-next.1](../../changelogs/@backstage/plugin-scaffolder-node.md#102-next1))
+### `@backstage/plugin-scaffolder-node` (0.13.6 → [2.0.0-next.2](../../changelogs/@backstage/plugin-scaffolder-node.md#200-next2))
+
+#### 2.0.0-next.2
+
+##### Patch Changes
+
+- [`5123ab0`](https://github.com/backstage/backstage/commit/5123ab0): Replace the LGPL-3.0 licensed `@isomorphic-git/pgp-plugin` dependency used for git commit signing with the MIT-licensed `@isomorphic-pgp/sign-and-verify`. No behavior change.
+- [`041f8bd`](https://github.com/backstage/backstage/commit/041f8bd): Saving a task workspace now fails with an error when the workspace directory is missing or contains files that can't be read. Previously this could hang indefinitely.
+- [`cf9583d`](https://github.com/backstage/backstage/commit/cf9583d): Updated the `tar` dependency to version 8, which fixes a number of security issues in reading and extracting archives. The produced archives are unchanged.
 
 #### 1.0.2-next.1
 
@@ -2640,7 +3126,14 @@ verify-patches` to validate Yarn patch references, local patch files,
 
   Enabling crash recovery does not keep completed task event streams open; normal task completion remains terminal for event-stream clients.
 
-### `@backstage/plugin-scaffolder-react` (2.0.3 → [3.1.0-next.1](../../changelogs/@backstage/plugin-scaffolder-react.md#310-next1))
+### `@backstage/plugin-scaffolder-react` (2.0.3 → [3.1.0-next.2](../../changelogs/@backstage/plugin-scaffolder-react.md#310-next2))
+
+#### 3.1.0-next.2
+
+##### Patch Changes
+
+- [`60d4ce3`](https://github.com/backstage/backstage/commit/60d4ce3): Fixed the BUI ObjectFieldTemplate so that a description defined on a Scaffolder parameter step is rendered, matching MUI theme behavior.
+- [`1dd1e39`](https://github.com/backstage/backstage/commit/1dd1e39): Removed the `react-router` peer dependency. The package now uses `react-router-dom` like the other Backstage plugins, so apps no longer need to provide `react-router` separately.
 
 #### 3.1.0-next.1
 
@@ -2714,7 +3207,7 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 ## 0.x minor version bumps
 
-### `@backstage/plugin-catalog-backend-module-github` (0.13.5 → [0.14.4-next.1](../../changelogs/@backstage/plugin-catalog-backend-module-github.md#0144-next1))
+### `@backstage/plugin-catalog-backend-module-github` (0.13.5 → [0.14.4-next.2](../../changelogs/@backstage/plugin-catalog-backend-module-github.md#0144-next2))
 
 #### 0.14.4-next.1
 
@@ -2758,6 +3251,39 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`6ecff59`](https://github.com/backstage/backstage/commit/6ecff59): The GitHub multi-org entity provider now logs a clear warning and aborts ingestion when no GitHub App installation is found for an org, instead of failing with a confusing rate-limit or authentication error. This prevents silent deletion of existing catalog entities.
 
+### `@backstage/plugin-catalog-graph` (0.6.7 → [0.7.0-next.2](../../changelogs/@backstage/plugin-catalog-graph.md#070-next2))
+
+#### 0.7.0-next.2
+
+##### Minor Changes
+
+- [`b9c77f7`](https://github.com/backstage/backstage/commit/b9c77f7): The catalog graph page is migrated to Backstage UI. The filter panel now uses Backstage UI form controls, the kinds and relations filters are searchable multi-select dropdowns, and the maximum depth filter applies its value when the field loses focus or Enter is pressed. On the new frontend system the graph now fills the available height below the plugin header.
+
+  Theme style overrides for the catalog graph page and its filters, through `PluginCatalogGraphCatalogGraphPage`, `PluginCatalogGraphMaxDepthFilter`, `PluginCatalogGraphSelectedKindsFilter`, `PluginCatalogGraphSelectedRelationsFilter` and `PluginCatalogGraphSwitchFilter`, no longer have an effect.
+
+##### Patch Changes
+
+- [`65ad345`](https://github.com/backstage/backstage/commit/65ad345): On the new frontend system, the catalog graph page now shows its root entities as a breadcrumb in the plugin header, and the entity crumb links to the first root entity. The page shows a warning when a root entity cannot be found, and shows only a short explanation, without the filters and graph, when no root entity is selected.
+- [`bc202d5`](https://github.com/backstage/backstage/commit/bc202d5): Fixed published type declarations that imported packages not declared as dependencies, which could fail to resolve with package managers that don't hoist dependencies, such as pnpm.
+
+#### 0.6.10
+
+##### Patch Changes
+
+- [`4bbc7a9`](https://github.com/backstage/backstage/commit/4bbc7a9): Removed explicit support for React 17: the peer dependency range for `react`, `react-dom` and `@types/react` is now `^18.0.0`. React 17 is no longer tested or guaranteed to work, although it may continue to work in some cases. See the [migration guide](https://backstage.io/docs/frontend-system/architecture/migrations#157).
+
+#### 0.6.9
+
+##### Patch Changes
+
+- [`cc7eccf`](https://github.com/backstage/backstage/commit/cc7eccf): The catalog graph page in the new frontend system no longer renders its own legacy header, and instead uses the page header provided by the app. Apps that use the old frontend system are not affected.
+
+#### 0.6.8
+
+##### Patch Changes
+
+- [`736d84e`](https://github.com/backstage/backstage/commit/736d84e): Use locale-insensitive Unicode casing for consistent string handling across environments.
+
 ### `@backstage/plugin-events-node` (0.4.25 → [0.5.1-next.0](../../changelogs/@backstage/plugin-events-node.md#051-next0))
 
 #### 0.5.0
@@ -2776,7 +3302,46 @@ verify-patches` to validate Yarn patch references, local patch files,
   support an optional `contentType` option for the provided payload, defaulting to `application/json` but also allowing
   `text/plain`.
 
-### `@backstage/plugin-notifications` (0.5.20 → [0.6.3-next.1](../../changelogs/@backstage/plugin-notifications.md#063-next1))
+### `@backstage/plugin-kubernetes-common` (0.9.12 → [0.10.0-next.0](../../changelogs/@backstage/plugin-kubernetes-common.md#0100-next0))
+
+#### 0.10.0-next.0
+
+##### Minor Changes
+
+- [`98a1dda`](https://github.com/backstage/backstage/commit/98a1dda): Add Microsoft Entra ID auth provider supporting custom Enterprise App scope
+
+#### 0.9.15
+
+##### Patch Changes
+
+- [`68abde4`](https://github.com/backstage/backstage/commit/68abde4): Allow AWS Kubernetes clusters to select credentials from a configured AWS account without assuming another role. Set `kubernetes.io/aws-account-id` in the cluster's auth metadata to use that account's credentials directly, including credentials obtained through web identity federation.
+- [`ca14116`](https://github.com/backstage/backstage/commit/ca14116): Moved `kubernetes-models` and `@kubernetes-models/apimachinery` to dev dependencies, since they are only used for types. Backends no longer install `kubernetes-models` through `@backstage/plugin-kubernetes-common`.
+
+#### 0.9.15-next.1
+
+##### Patch Changes
+
+- [`68abde4`](https://github.com/backstage/backstage/commit/68abde4): Allow AWS Kubernetes clusters to select credentials from a configured AWS account without assuming another role. Set `kubernetes.io/aws-account-id` in the cluster's auth metadata to use that account's credentials directly, including credentials obtained through web identity federation.
+
+#### 0.9.15-next.0
+
+##### Patch Changes
+
+- [`ca14116`](https://github.com/backstage/backstage/commit/ca14116): Moved `kubernetes-models` and `@kubernetes-models/apimachinery` to dev dependencies, since they are only used for types. Backends no longer install `kubernetes-models` through `@backstage/plugin-kubernetes-common`.
+
+#### 0.9.13
+
+##### Patch Changes
+
+- [`d9a57de`](https://github.com/backstage/backstage/commit/d9a57de): Add `KubernetesWatcher` interface for streaming Kubernetes resource changes via an async iterator. The watcher is separated from `KubernetesFetcher` because watching is a long-lived streaming connection that only works with server-side auth providers. Watch supports all event types (ADDED, MODIFIED, DELETED, BOOKMARK, ERROR) with errors yielded as data rather than thrown.
+
+#### 0.9.13-next.0
+
+##### Patch Changes
+
+- [`d9a57de`](https://github.com/backstage/backstage/commit/d9a57de): Add `KubernetesWatcher` interface for streaming Kubernetes resource changes via an async iterator. The watcher is separated from `KubernetesFetcher` because watching is a long-lived streaming connection that only works with server-side auth providers. Watch supports all event types (ADDED, MODIFIED, DELETED, BOOKMARK, ERROR) with errors yielded as data rather than thrown.
+
+### `@backstage/plugin-notifications` (0.5.20 → [0.6.3-next.2](../../changelogs/@backstage/plugin-notifications.md#063-next2))
 
 #### 0.6.2
 
@@ -2821,7 +3386,13 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`b31afcf`](https://github.com/backstage/backstage/commit/b31afcf): Fixed circular dependency warnings when building the notification settings UI.
 
-### `@backstage/plugin-org` (0.7.8 → [0.8.2-next.1](../../changelogs/@backstage/plugin-org.md#082-next1))
+### `@backstage/plugin-org` (0.7.8 → [0.8.2-next.2](../../changelogs/@backstage/plugin-org.md#082-next2))
+
+#### 0.8.2-next.2
+
+##### Patch Changes
+
+- [`bc202d5`](https://github.com/backstage/backstage/commit/bc202d5): Fixed published type declarations that imported packages not declared as dependencies, which could fail to resolve with package managers that don't hoist dependencies, such as pnpm.
 
 #### 0.8.1
 
@@ -2848,7 +3419,13 @@ verify-patches` to validate Yarn patch references, local patch files,
 - [`736d84e`](https://github.com/backstage/backstage/commit/736d84e): Use locale-insensitive Unicode casing for consistent string handling across environments.
 - [`fe0ec65`](https://github.com/backstage/backstage/commit/fe0ec65): Fixed ownership card catalog links to filter by stable entity references instead of display titles.
 
-### `@backstage/plugin-scaffolder-backend-module-gitlab` (0.11.10 → [0.12.5-next.1](../../changelogs/@backstage/plugin-scaffolder-backend-module-gitlab.md#0125-next1))
+### `@backstage/plugin-scaffolder-backend-module-gitlab` (0.11.10 → [0.12.5-next.2](../../changelogs/@backstage/plugin-scaffolder-backend-module-gitlab.md#0125-next2))
+
+#### 0.12.5-next.2
+
+##### Patch Changes
+
+- [`82bab42`](https://github.com/backstage/backstage/commit/82bab42): `gitlab:group:ensureExists`: allow owner to be an existing GitLab user namespace when no subgroups are requested (updating the `groupId` output description to clarify it can also hold the user namespace id), and fail with a descriptive error if subgroups are specified under a personal namespace.
 
 #### 0.12.5-next.1
 
@@ -2952,7 +3529,13 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 ## 0.0.x patch version bumps
 
-### `@backstage/plugin-kubernetes-cluster` (0.0.40 → [0.0.44-next.1](../../changelogs/@backstage/plugin-kubernetes-cluster.md#0044-next1))
+### `@backstage/plugin-kubernetes-cluster` (0.0.40 → [0.0.44-next.2](../../changelogs/@backstage/plugin-kubernetes-cluster.md#0044-next2))
+
+#### 0.0.44-next.2
+
+##### Patch Changes
+
+- [`bc202d5`](https://github.com/backstage/backstage/commit/bc202d5): Fixed published type declarations that imported packages not declared as dependencies, which could fail to resolve with package managers that don't hoist dependencies, such as pnpm.
 
 #### 0.0.43
 
@@ -2967,7 +3550,13 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`ca14116`](https://github.com/backstage/backstage/commit/ca14116): Moved `kubernetes-models` and `@kubernetes-models/apimachinery` to dev dependencies, since they are only used for types. Backends no longer install `kubernetes-models` through `@backstage/plugin-kubernetes-common`.
 
-### `@backstage/plugin-signals` (0.0.34 → [0.0.38-next.1](../../changelogs/@backstage/plugin-signals.md#0038-next1))
+### `@backstage/plugin-signals` (0.0.34 → [0.0.38-next.2](../../changelogs/@backstage/plugin-signals.md#0038-next2))
+
+#### 0.0.38-next.2
+
+##### Patch Changes
+
+- [`75d2ebd`](https://github.com/backstage/backstage/commit/75d2ebd): Removed the unused dependency on `@material-ui/core`.
 
 #### 0.0.37
 
@@ -2987,7 +3576,14 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`b8e865b`](https://github.com/backstage/backstage/commit/b8e865b): The signals client now shares one WebSocket connection across simultaneous subscriptions and does not connect or retry when no identity token is available.
 
-### `@backstage/plugin-signals-react` (0.0.25 → [0.0.29-next.0](../../changelogs/@backstage/plugin-signals-react.md#0029-next0))
+### `@backstage/plugin-signals-react` (0.0.25 → [0.0.29-next.1](../../changelogs/@backstage/plugin-signals-react.md#0029-next1))
+
+#### 0.0.29-next.1
+
+##### Patch Changes
+
+- [`bc202d5`](https://github.com/backstage/backstage/commit/bc202d5): Fixed published type declarations that imported packages not declared as dependencies, which could fail to resolve with package managers that don't hoist dependencies, such as pnpm.
+- [`75d2ebd`](https://github.com/backstage/backstage/commit/75d2ebd): Removed the unused dependency on `@material-ui/core`.
 
 #### 0.0.28
 
@@ -3011,7 +3607,13 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 ## 0.x patch version bumps
 
-### `@backstage/backend-openapi-utils` (0.7.1 → [0.7.5-next.0](../../changelogs/@backstage/backend-openapi-utils.md#075-next0))
+### `@backstage/backend-openapi-utils` (0.7.1 → [0.7.5-next.1](../../changelogs/@backstage/backend-openapi-utils.md#075-next1))
+
+#### 0.7.5-next.1
+
+##### Patch Changes
+
+- [`aeee239`](https://github.com/backstage/backstage/commit/aeee239): Updated dependency `mockttp` to `^4.7.0`. This removes `@graphql-tools/utils` 8.x from the dependency tree, which is affected by CVE-2026-104852.
 
 #### 0.7.4
 
@@ -3050,63 +3652,6 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`bf1f82d`](https://github.com/backstage/backstage/commit/bf1f82d): Added the required OpenAPI types dependency for Swagger Parser.
 
-### `@backstage/cli` (0.36.5 → [0.36.9-next.0](../../changelogs/@backstage/cli.md#0369-next0))
-
-#### 0.36.9-next.0
-
-##### Patch Changes
-
-- [`928c181`](https://github.com/backstage/backstage/commit/928c181): Added support for CLI modules that register package commands with an `if` condition through `addPackageCommand`.
-
-#### 0.36.8
-
-##### Patch Changes
-
-- [`04a54e2`](https://github.com/backstage/backstage/commit/04a54e2): Switched the compilation target to ES2024, which all supported Node.js versions fully support. Package builds, app bundles, and the backend development server now compile code for ES2024, and the TypeScript `target` and `lib` options in `@backstage/cli/config/tsconfig.json` are set to `ES2024`. This requires TypeScript 5.9 or later, which is now the oldest supported version according to the [versioning policy](https://backstage.io/docs/overview/versioning-policy#typescript-releases).
-
-  The `lib` change allows code to use ES2024 built-in APIs such as `Object.groupBy` and `Promise.withResolvers`. Backstage doesn't include polyfills, so frontend code that uses these APIs needs at least Chrome or Edge 119, Firefox 121, or Safari 17.4.
-
-- [`9120c46`](https://github.com/backstage/backstage/commit/9120c46): Updated dependency `glob` to `^14.0.0`.
-
-#### 0.36.8-next.2
-
-##### Patch Changes
-
-- [`9120c46`](https://github.com/backstage/backstage/commit/9120c46): Updated dependency `glob` to `^14.0.0`.
-
-#### 0.36.8-next.1
-
-##### Patch Changes
-
-- [`04a54e2`](https://github.com/backstage/backstage/commit/04a54e2): Switched the compilation target to ES2024, which all supported Node.js versions fully support. Package builds, app bundles, and the backend development server now compile code for ES2024, and the TypeScript `target` and `lib` options in `@backstage/cli/config/tsconfig.json` are set to `ES2024`. This requires TypeScript 5.9 or later, which is now the oldest supported version according to the [versioning policy](https://backstage.io/docs/overview/versioning-policy#typescript-releases).
-
-  The `lib` change allows code to use ES2024 built-in APIs such as `Object.groupBy` and `Promise.withResolvers`. Backstage doesn't include polyfills, so frontend code that uses these APIs needs at least Chrome or Edge 119, Firefox 121, or Safari 17.4.
-
-#### 0.36.7
-
-##### Patch Changes
-
-- [`933e50e`](https://github.com/backstage/backstage/commit/933e50e): The ESLint configuration for packages with the `common-library` role now reports named imports from `lodash`, such as `import { trimEnd } from 'lodash'`. Common libraries are published with an ESM build, and these imports cause that build to fail when imported from ESM projects in Node.js. Use `import lodash from 'lodash'` instead.
-- [`36e3f24`](https://github.com/backstage/backstage/commit/36e3f24): Updated the test runner to use the latest Jest 30 releases.
-
-#### 0.36.7-next.0
-
-##### Patch Changes
-
-- [`36e3f24`](https://github.com/backstage/backstage/commit/36e3f24): Updated the test runner to use the latest Jest 30 releases.
-
-#### 0.36.6
-
-##### Patch Changes
-
-- [`89743dc`](https://github.com/backstage/backstage/commit/89743dc): Replaced the deprecated dependency used by `repo list-deprecations` with the equivalent TypeScript ESLint rule.
-
-#### 0.36.6-next.1
-
-##### Patch Changes
-
-- [`89743dc`](https://github.com/backstage/backstage/commit/89743dc): Replaced the deprecated dependency used by `repo list-deprecations` with the equivalent TypeScript ESLint rule.
-
 ### `@backstage/cli-common` (0.3.0 → [0.3.3](../../changelogs/@backstage/cli-common.md#033))
 
 #### 0.3.1
@@ -3115,7 +3660,13 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`736d84e`](https://github.com/backstage/backstage/commit/736d84e): Use locale-insensitive Unicode casing for consistent string handling across environments.
 
-### `@backstage/cli-defaults` (0.1.5 → [0.1.9-next.0](../../changelogs/@backstage/cli-defaults.md#019-next0))
+### `@backstage/cli-defaults` (0.1.5 → [0.1.9-next.1](../../changelogs/@backstage/cli-defaults.md#019-next1))
+
+#### 0.1.9-next.1
+
+##### Patch Changes
+
+- [`8d864de`](https://github.com/backstage/backstage/commit/8d864de): Added the missing dependency on `@backstage/cli-node`, which the published types import.
 
 #### 0.1.6
 
@@ -3137,7 +3688,7 @@ verify-patches` to validate Yarn patch references, local patch files,
   selected Backstage release. The command is included in
   `@backstage/cli-defaults`.
 
-### `@backstage/cli-module-actions` (0.1.3 → [0.1.6-next.0](../../changelogs/@backstage/cli-module-actions.md#016-next0))
+### `@backstage/cli-module-actions` (0.1.3 → [0.1.6-next.1](../../changelogs/@backstage/cli-module-actions.md#016-next1))
 
 #### 0.1.4
 
@@ -3145,7 +3696,13 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`d73df15`](https://github.com/backstage/backstage/commit/d73df15): The `actions list` command now returns partial results when some plugin sources fail, instead of failing entirely. Failed sources are reported as warnings.
 
-### `@backstage/cli-module-auth` (0.1.4 → [0.1.7-next.0](../../changelogs/@backstage/cli-module-auth.md#017-next0))
+### `@backstage/cli-module-auth` (0.1.4 → [0.1.7-next.1](../../changelogs/@backstage/cli-module-auth.md#017-next1))
+
+#### 0.1.7-next.1
+
+##### Patch Changes
+
+- [`c97efda`](https://github.com/backstage/backstage/commit/c97efda): `backstage-cli auth` now keeps its tokens in the system credential store through `@napi-rs/keyring` instead of the archived `keytar` package. `@napi-rs/keyring` ships prebuilt binaries, so installs no longer build `keytar` or print its `fs.R_OK` deprecation warning on Node.js 24. Logins stored by earlier versions keep working on macOS. On Windows and Linux, logins that `keytar` stored aren't read, so run `backstage-cli auth login` again after upgrading. `backstage-cli auth logout` doesn't remove those earlier logins either, so log out before upgrading, or remove them afterwards with Windows Credential Manager or your Secret Service client. Tokens that earlier versions kept in files, because `keytar` couldn't be loaded, move to the credential store the first time they're read. On Linux, tokens go to the Secret Service (for example GNOME Keyring or KDE Wallet), or to files when no Secret Service is available. If `DBUS_SESSION_BUS_ADDRESS` points to a D-Bus session bus that accepts connections but never answers, such as a stale forwarded socket, `backstage-cli` commands that read, save or remove the stored login, including `auth login` and `auth logout`, hang, and neither Ctrl-C nor closing the terminal stops them. End them with `kill -9`, then unset the variable or point it to a working bus.
 
 #### 0.1.6
 
@@ -3174,7 +3731,7 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`2a83a41`](https://github.com/backstage/backstage/commit/2a83a41): Switched to version 4 of `zod` for internal validation.
 
-### `@backstage/cli-module-info` (0.1.4 → [0.1.7-next.0](../../changelogs/@backstage/cli-module-info.md#017-next0))
+### `@backstage/cli-module-info` (0.1.4 → [0.1.7-next.1](../../changelogs/@backstage/cli-module-info.md#017-next1))
 
 #### 0.1.6
 
@@ -3188,7 +3745,22 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`1892d2f`](https://github.com/backstage/backstage/commit/1892d2f): chore(deps): bump `minimatch` from 10.2.6 to 11.0.1
 
-### `@backstage/cli-module-maintenance` (0.1.4 → [0.1.8-next.0](../../changelogs/@backstage/cli-module-maintenance.md#018-next0))
+### `@backstage/cli-module-lint` (0.1.5 → [0.1.8-next.1](../../changelogs/@backstage/cli-module-lint.md#018-next1))
+
+#### 0.1.8-next.1
+
+##### Patch Changes
+
+- [`17c05fa`](https://github.com/backstage/backstage/commit/17c05fa): Updated dependency `eslint` to `^8.57.1`.
+
+### `@backstage/cli-module-maintenance` (0.1.4 → [0.1.8-next.1](../../changelogs/@backstage/cli-module-maintenance.md#018-next1))
+
+#### 0.1.8-next.1
+
+##### Patch Changes
+
+- [`6cf146d`](https://github.com/backstage/backstage/commit/6cf146d): Added dependencies that these packages used without declaring them, so that they also work with package managers that don't hoist dependencies, such as pnpm: `esbuild` and `eslint` in `@backstage/cli-module-build`, `@typescript-eslint/parser` in `@backstage/cli-module-maintenance`, and `yaml` in `@backstage/cli-module-test-jest`.
+- [`17c05fa`](https://github.com/backstage/backstage/commit/17c05fa): Updated dependency `eslint` to `^8.57.1`.
 
 #### 0.1.5
 
@@ -3202,7 +3774,13 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`89743dc`](https://github.com/backstage/backstage/commit/89743dc): Replaced the deprecated dependency used by `repo list-deprecations` with the equivalent TypeScript ESLint rule.
 
-### `@backstage/cli-module-migrate` (0.2.1 → [0.2.4-next.0](../../changelogs/@backstage/cli-module-migrate.md#024-next0))
+### `@backstage/cli-module-migrate` (0.2.1 → [0.2.4-next.1](../../changelogs/@backstage/cli-module-migrate.md#024-next1))
+
+#### 0.2.4-next.1
+
+##### Patch Changes
+
+- [`6cf146d`](https://github.com/backstage/backstage/commit/6cf146d): The `migrate package-lint-configs` command now looks up the legacy ESLint configs in the project's own `@backstage/cli`, so it no longer fails when the package manager doesn't hoist `@backstage/cli`, such as with pnpm.
 
 #### 0.2.3
 
@@ -3216,7 +3794,7 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`1892d2f`](https://github.com/backstage/backstage/commit/1892d2f): chore(deps): bump `minimatch` from 10.2.6 to 11.0.1
 
-### `@backstage/cli-module-new` (0.1.6 → [0.1.10-next.0](../../changelogs/@backstage/cli-module-new.md#0110-next0))
+### `@backstage/cli-module-new` (0.1.6 → [0.1.10-next.1](../../changelogs/@backstage/cli-module-new.md#0110-next1))
 
 #### 0.1.9
 
@@ -3271,7 +3849,13 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`4cba335`](https://github.com/backstage/backstage/commit/4cba335): Fixes published entry point configurations so it can be imported reliably in Jest/Node resolution.
 
-### `@backstage/cli-module-test-jest` (0.1.5 → [0.1.9-next.0](../../changelogs/@backstage/cli-module-test-jest.md#019-next0))
+### `@backstage/cli-module-test-jest` (0.1.5 → [0.1.9-next.1](../../changelogs/@backstage/cli-module-test-jest.md#019-next1))
+
+#### 0.1.9-next.1
+
+##### Patch Changes
+
+- [`6cf146d`](https://github.com/backstage/backstage/commit/6cf146d): Added dependencies that these packages used without declaring them, so that they also work with package managers that don't hoist dependencies, such as pnpm: `esbuild` and `eslint` in `@backstage/cli-module-build`, `@typescript-eslint/parser` in `@backstage/cli-module-maintenance`, and `yaml` in `@backstage/cli-module-test-jest`.
 
 #### 0.1.8
 
@@ -3305,96 +3889,13 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`33c8190`](https://github.com/backstage/backstage/commit/33c8190): Made the test network request guard compatible with MSW 2 request handlers.
 
-### `@backstage/cli-node` (0.3.4 → [0.3.7-next.0](../../changelogs/@backstage/cli-node.md#037-next0))
+### `@backstage/core-components` (0.18.13 → [0.18.17-next.2](../../changelogs/@backstage/core-components.md#01817-next2))
 
-#### 0.3.7-next.0
-
-##### Patch Changes
-
-- [`928c181`](https://github.com/backstage/backstage/commit/928c181): CLI modules can now register `package` commands with `addPackageCommand` and an optional `if` condition, so that several modules can provide the same command and the right one is chosen for each package. At most one module can provide the command without `if`, which acts as the fallback for packages where no other module is enabled.
-
-#### 0.3.6
+#### 0.18.17-next.2
 
 ##### Patch Changes
 
-- [`4294614`](https://github.com/backstage/backstage/commit/4294614): Commands run through `runCli` now exit with the exit code they set, instead of always exiting with `0` on completion. For example, `catalog validate` and `template dry-run` now exit with a non-zero code when the input is invalid.
-- [`a96b99c`](https://github.com/backstage/backstage/commit/a96b99c): The Node.js module transform now uses the synchronous `module.registerHooks()` API when it is available, which avoids the `module.register()` deprecation warning printed by Node.js 26. On older Node.js versions it continues to use `module.register()`.
-- [`8069934`](https://github.com/backstage/backstage/commit/8069934): Fixed the Node.js module transform loading ES module JavaScript files from packages without a `"type"` field as CommonJS, which broke named imports such as `import { DefaultGithubCredentialsProvider } from '@backstage/integration'` during local development. The format of these files is now detected by Node.js, while TypeScript files in such packages are still treated as CommonJS.
-- [`27b7aaa`](https://github.com/backstage/backstage/commit/27b7aaa): Support loading remote frontend features whose default export is a `FrontendFeatureLoader` and include that feature type in generated package metadata.
-- [`04a54e2`](https://github.com/backstage/backstage/commit/04a54e2): Switched the compilation target to ES2024, which all supported Node.js versions fully support. Package builds, app bundles, and the backend development server now compile code for ES2024, and the TypeScript `target` and `lib` options in `@backstage/cli/config/tsconfig.json` are set to `ES2024`. This requires TypeScript 5.9 or later, which is now the oldest supported version according to the [versioning policy](https://backstage.io/docs/overview/versioning-policy#typescript-releases).
-
-  The `lib` change allows code to use ES2024 built-in APIs such as `Object.groupBy` and `Promise.withResolvers`. Backstage doesn't include polyfills, so frontend code that uses these APIs needs at least Chrome or Edge 119, Firefox 121, or Safari 17.4.
-
-#### 0.3.6-next.2
-
-##### Patch Changes
-
-- [`8069934`](https://github.com/backstage/backstage/commit/8069934): Fixed the Node.js module transform loading ES module JavaScript files from packages without a `"type"` field as CommonJS, which broke named imports such as `import { DefaultGithubCredentialsProvider } from '@backstage/integration'` during local development. The format of these files is now detected by Node.js, while TypeScript files in such packages are still treated as CommonJS.
-
-#### 0.3.6-next.1
-
-##### Patch Changes
-
-- [`a96b99c`](https://github.com/backstage/backstage/commit/a96b99c): The Node.js module transform now uses the synchronous `module.registerHooks()` API when it is available, which avoids the `module.register()` deprecation warning printed by Node.js 26. On older Node.js versions it continues to use `module.register()`.
-- [`04a54e2`](https://github.com/backstage/backstage/commit/04a54e2): Switched the compilation target to ES2024, which all supported Node.js versions fully support. Package builds, app bundles, and the backend development server now compile code for ES2024, and the TypeScript `target` and `lib` options in `@backstage/cli/config/tsconfig.json` are set to `ES2024`. This requires TypeScript 5.9 or later, which is now the oldest supported version according to the [versioning policy](https://backstage.io/docs/overview/versioning-policy#typescript-releases).
-
-  The `lib` change allows code to use ES2024 built-in APIs such as `Object.groupBy` and `Promise.withResolvers`. Backstage doesn't include polyfills, so frontend code that uses these APIs needs at least Chrome or Edge 119, Firefox 121, or Safari 17.4.
-
-#### 0.3.6-next.0
-
-##### Patch Changes
-
-- [`4294614`](https://github.com/backstage/backstage/commit/4294614): Commands run through `runCli` now exit with the exit code they set, instead of always exiting with `0` on completion. For example, `catalog validate` and `template dry-run` now exit with a non-zero code when the input is invalid.
-
-#### 0.3.5
-
-##### Patch Changes
-
-- [`3d6721d`](https://github.com/backstage/backstage/commit/3d6721d): Add intent-based CLI modules for catalog, scaffolder, and search.
-
-  New modules provide domain-oriented subcommands that talk directly to the corresponding plugins' REST APIs:
-
-  - `@backstage/cli-module-catalog`: `catalog list`, `catalog get`, `catalog validate`, `catalog register`, `catalog unregister`
-  - `@backstage/cli-module-scaffolder`: `template list`, `template execute`, `template dry-run`
-  - `@backstage/cli-module-search`: `search`, `docs search`
-
-  The commands take their main input as a positional argument: an entity or template reference, a file path (or `-` for standard input) for `catalog validate` and `template dry-run`, a URL for `catalog register`, and the search terms for `search` and `docs search`. Repeatable `key=value` flags are used for filters, template values, and secrets, and comma-separated lists for `--fields`. Unknown flags are rejected.
-
-  The commands that list results, `catalog list`, `template list`, `search`, and `docs search`, support `--output human` (the default) or `--output json`, along with `--limit` and `--cursor` for paging. Each command prints a single page. Human output shows how many results were shown and, when more are available, prints the `--cursor` value to continue from. All other commands always print JSON. `catalog validate` checks every entity in a multi-document YAML file and prints a JSON array with one result per entity. `catalog validate` and `template dry-run` exit with a non-zero code when the input is invalid, while connection and authentication problems are reported as errors.
-
-  `@backstage/cli-node` now provides shared parsers for repeatable `key=value` inputs and comma-separated lists.
-
-- [`7c6ab3d`](https://github.com/backstage/backstage/commit/7c6ab3d): Commands run through `runCli` now wait for `stdout` and `stderr` to be flushed before exiting, so large command output is no longer truncated on platforms where writes to `stdout` and `stderr` are asynchronous.
-- [`6dc6bc6`](https://github.com/backstage/backstage/commit/6dc6bc6): Fixed CLIs created with `runCli` silently exiting when the root or a command group is invoked without a subcommand. They now display help for that level and complete successfully.
-
-  Help output now lists groups and commands in separate, alphabetically sorted sections. Group previews adapt to the terminal width, using 80 columns when unavailable. Nested groups expand breadth-first when space permits; unexpanded groups retain a trailing slash and truncated previews end in an ellipsis.
-
-#### 0.3.5-next.1
-
-##### Patch Changes
-
-- [`7c6ab3d`](https://github.com/backstage/backstage/commit/7c6ab3d): Commands run through `runCli` now wait for `stdout` and `stderr` to be flushed before exiting, so large command output is no longer truncated on platforms where writes to `stdout` and `stderr` are asynchronous.
-- [`6dc6bc6`](https://github.com/backstage/backstage/commit/6dc6bc6): Fixed CLIs created with `runCli` silently exiting when the root or a command group is invoked without a subcommand. They now display help for that level and complete successfully.
-
-  Help output now lists groups and commands in separate, alphabetically sorted sections. Group previews adapt to the terminal width, using 80 columns when unavailable. Nested groups expand breadth-first when space permits; unexpanded groups retain a trailing slash and truncated previews end in an ellipsis.
-
-#### 0.3.5-next.0
-
-##### Patch Changes
-
-- [`3d6721d`](https://github.com/backstage/backstage/commit/3d6721d): Add intent-based CLI modules for catalog, scaffolder, and search.
-
-  New modules provide domain-oriented subcommands that talk directly to the corresponding plugins' REST APIs:
-
-  - `@backstage/cli-module-catalog`: `catalog list`, `catalog get`, `catalog validate`, `catalog register`, `catalog unregister`
-  - `@backstage/cli-module-scaffolder`: `template list`, `template execute`, `template dry-run`
-  - `@backstage/cli-module-search`: `search`, `docs search`
-
-  The commands support human-readable and JSON output, positional entity and template references, repeatable `key=value` filters and inputs, comma-separated fields and search types, and file-based catalog entity and template input.
-
-  `@backstage/cli-node` now provides shared parsers for repeatable `key=value` inputs and comma-separated lists.
-
-### `@backstage/core-components` (0.18.13 → [0.18.17-next.1](../../changelogs/@backstage/core-components.md#01817-next1))
+- [`1dd1e39`](https://github.com/backstage/backstage/commit/1dd1e39): The published type declarations no longer import `@material-ui/styles`, which isn't a dependency, so they resolve with package managers that don't hoist dependencies, such as pnpm.
 
 #### 0.18.17-next.1
 
@@ -3478,7 +3979,13 @@ verify-patches` to validate Yarn patch references, local patch files,
 - [`b80a9f3`](https://github.com/backstage/backstage/commit/b80a9f3): Added an `onCopyLog` prop to the `LogViewer` component that renders a copy button in the toolbar, allowing users to copy all log content to the clipboard.
 - [`279fdf6`](https://github.com/backstage/backstage/commit/279fdf6): Declared the DOM Testing Library dependency required by React Testing Library.
 
-### `@backstage/create-app` (0.9.1 → [0.9.5-next.1](../../changelogs/@backstage/create-app.md#095-next1))
+### `@backstage/create-app` (0.9.1 → [0.9.5-next.2](../../changelogs/@backstage/create-app.md#095-next2))
+
+#### 0.9.5-next.2
+
+##### Patch Changes
+
+- [`e1de555`](https://github.com/backstage/backstage/commit/e1de555): The default Search Lifecycle filter now loads options from catalog facets instead of hardcoding `experimental` and `production`, so only lifecycle values that exist in the catalog are offered.
 
 #### 0.9.5-next.1
 
@@ -3594,21 +4101,6 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - Bumped create-app version.
 
-### `@backstage/eslint-plugin` (0.3.2 → [0.3.4](../../changelogs/@backstage/eslint-plugin.md#034))
-
-#### 0.3.4
-
-##### Patch Changes
-
-- [`1892d2f`](https://github.com/backstage/backstage/commit/1892d2f): chore(deps): bump `minimatch` from 10.2.6 to 11.0.1
-- [`245d9e3`](https://github.com/backstage/backstage/commit/245d9e3): Internal changes for TypeScript 7 compatibility. The rules work the same as before.
-
-#### 0.3.3
-
-##### Patch Changes
-
-- [`914101d`](https://github.com/backstage/backstage/commit/914101d): The `no-mixed-plugin-imports` rule now also applies when the repository is checked out below a directory whose name starts with a dot, such as `~/.worktrees/my-repo`. Before, it silently reported nothing in such locations, because `includedFiles` was matched only against the absolute file path. Patterns are now matched against the path relative to the package directory as well.
-
 ### `@backstage/frontend-defaults` (0.5.5 → [0.5.9-next.1](../../changelogs/@backstage/frontend-defaults.md#059-next1))
 
 #### 0.5.8
@@ -3632,7 +4124,7 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`d514e4d`](https://github.com/backstage/backstage/commit/d514e4d): Updated app options to use the `ExtensionFactoryMiddleware` type from `@backstage/frontend-app-api` instead of the deprecated export from `@backstage/frontend-plugin-api`. Middleware behavior is unchanged.
 
-### `@backstage/frontend-dynamic-feature-loader` (0.1.15 → [0.1.19-next.0](../../changelogs/@backstage/frontend-dynamic-feature-loader.md#0119-next0))
+### `@backstage/frontend-dynamic-feature-loader` (0.1.15 → [0.1.19-next.1](../../changelogs/@backstage/frontend-dynamic-feature-loader.md#0119-next1))
 
 #### 0.1.18
 
@@ -3680,7 +4172,13 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`f81ca4e`](https://github.com/backstage/backstage/commit/f81ca4e): Credential providers returned by `DefaultAwsCredentialsManager` now include a `roleArn` field with the ARN of the IAM role the credentials are for, when the account is configured to assume a role.
 
-### `@backstage/module-federation-common` (0.1.4 → [0.1.7](../../changelogs/@backstage/module-federation-common.md#017))
+### `@backstage/module-federation-common` (0.1.4 → [0.1.8-next.0](../../changelogs/@backstage/module-federation-common.md#018-next0))
+
+#### 0.1.8-next.0
+
+##### Patch Changes
+
+- [`a7a15d5`](https://github.com/backstage/backstage/commit/a7a15d5): Removed the React, React Router, Material UI and Emotion peer dependencies. The package only lists these libraries by name; the shared modules are imported and resolved from the app being built. Package managers no longer install them, or warn that they are missing, for the Backstage CLI.
 
 #### 0.1.7
 
@@ -3692,13 +4190,34 @@ verify-patches` to validate Yarn patch references, local patch files,
   Updated dependency `@module-federation/runtime` to `~2.9.0`.
   Updated dependency `@module-federation/runtime-core` to `~2.9.0`.
 
+#### 0.1.7-next.0
+
+##### Patch Changes
+
+- [`ed8f1ef`](https://github.com/backstage/backstage/commit/ed8f1ef): Updated dependency `@module-federation/sdk` to `~2.9.0`.
+  Updated dependency `@module-federation/enhanced` to `~2.9.0`.
+  Updated dependency `@module-federation/runtime` to `~2.9.0`.
+  Updated dependency `@module-federation/runtime-core` to `~2.9.0`.
+
 #### 0.1.5
 
 ##### Patch Changes
 
 - [`064c2de`](https://github.com/backstage/backstage/commit/064c2de): Updated the Module Federation dependencies to versions that avoid known security vulnerabilities.
 
-### `@backstage/plugin-api-docs` (0.14.4 → [0.14.10-next.1](../../changelogs/@backstage/plugin-api-docs.md#01410-next1))
+#### 0.1.5-next.0
+
+##### Patch Changes
+
+- [`064c2de`](https://github.com/backstage/backstage/commit/064c2de): Updated the Module Federation dependencies to versions that avoid known security vulnerabilities.
+
+### `@backstage/plugin-api-docs` (0.14.4 → [0.14.10-next.2](../../changelogs/@backstage/plugin-api-docs.md#01410-next2))
+
+#### 0.14.10-next.2
+
+##### Patch Changes
+
+- [`bc202d5`](https://github.com/backstage/backstage/commit/bc202d5): Fixed published type declarations that imported packages not declared as dependencies, which could fail to resolve with package managers that don't hoist dependencies, such as pnpm.
 
 #### 0.14.10-next.1
 
@@ -3734,7 +4253,7 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`4bbc7a9`](https://github.com/backstage/backstage/commit/4bbc7a9): Removed explicit support for React 17: the peer dependency range for `react`, `react-dom` and `@types/react` is now `^18.0.0`. React 17 is no longer tested or guaranteed to work, although it may continue to work in some cases. See the [migration guide](https://backstage.io/docs/frontend-system/architecture/migrations#157).
 
-### `@backstage/plugin-app-backend` (0.5.17 → [0.5.21-next.0](../../changelogs/@backstage/plugin-app-backend.md#0521-next0))
+### `@backstage/plugin-app-backend` (0.5.17 → [0.5.21-next.1](../../changelogs/@backstage/plugin-app-backend.md#0521-next1))
 
 #### 0.5.20
 
@@ -3764,7 +4283,13 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`c55505e`](https://github.com/backstage/backstage/commit/c55505e): Fix protected app sign-in returning a 404 when an authenticated browser repeats the sign-in handoff for the same user.
 
-### `@backstage/plugin-app-module-user-settings` (0.1.1 → [0.1.5-next.1](../../changelogs/@backstage/plugin-app-module-user-settings.md#015-next1))
+### `@backstage/plugin-app-module-user-settings` (0.1.1 → [0.1.5-next.2](../../changelogs/@backstage/plugin-app-module-user-settings.md#015-next2))
+
+#### 0.1.5-next.2
+
+##### Patch Changes
+
+- [`1dd1e39`](https://github.com/backstage/backstage/commit/1dd1e39): Added peer dependencies on `react`, `react-dom` and `react-router-dom`, and an optional peer dependency on `@types/react`. The package's dependencies already required them from the app.
 
 #### 0.1.2
 
@@ -3805,7 +4330,7 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`13adaa1`](https://github.com/backstage/backstage/commit/13adaa1): Updated internal React component names to improve debugging and tooling compatibility.
 
-### `@backstage/plugin-auth` (0.1.11 → [0.1.15-next.0](../../changelogs/@backstage/plugin-auth.md#0115-next0))
+### `@backstage/plugin-auth` (0.1.11 → [0.1.15-next.1](../../changelogs/@backstage/plugin-auth.md#0115-next1))
 
 #### 0.1.14
 
@@ -3813,7 +4338,7 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`4bbc7a9`](https://github.com/backstage/backstage/commit/4bbc7a9): Removed explicit support for React 17: the peer dependency range for `react`, `react-dom` and `@types/react` is now `^18.0.0`. React 17 is no longer tested or guaranteed to work, although it may continue to work in some cases. See the [migration guide](https://backstage.io/docs/frontend-system/architecture/migrations#157).
 
-### `@backstage/plugin-auth-backend-module-auth0-provider` (0.4.4 → [0.4.9-next.1](../../changelogs/@backstage/plugin-auth-backend-module-auth0-provider.md#049-next1))
+### `@backstage/plugin-auth-backend-module-auth0-provider` (0.4.4 → [0.4.9-next.2](../../changelogs/@backstage/plugin-auth-backend-module-auth0-provider.md#049-next2))
 
 #### 0.4.9-next.1
 
@@ -3839,7 +4364,13 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`918ca98`](https://github.com/backstage/backstage/commit/918ca98): Updated dependency `jose` to `^6.1.0`. Existing ES256 token issuance and verification are unchanged. ML-DSA algorithms can be used when the runtime supports them.
 
-### `@backstage/plugin-auth-backend-module-azure-easyauth-provider` (0.2.23 → [0.2.27-next.0](../../changelogs/@backstage/plugin-auth-backend-module-azure-easyauth-provider.md#0227-next0))
+### `@backstage/plugin-auth-backend-module-azure-easyauth-provider` (0.2.23 → [0.2.27-next.1](../../changelogs/@backstage/plugin-auth-backend-module-azure-easyauth-provider.md#0227-next1))
+
+#### 0.2.27-next.1
+
+##### Patch Changes
+
+- This provider now requires Zod 4.2 or later for its sign-in resolver option schemas. Existing sign-in resolver configuration in `app-config.yaml` stays the same.
 
 #### 0.2.26
 
@@ -3859,7 +4390,29 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`736d84e`](https://github.com/backstage/backstage/commit/736d84e): Use locale-insensitive Unicode casing for consistent string handling across environments.
 
-### `@backstage/plugin-auth-backend-module-gcp-iap-provider` (0.4.18 → [0.4.22-next.0](../../changelogs/@backstage/plugin-auth-backend-module-gcp-iap-provider.md#0422-next0))
+### `@backstage/plugin-auth-backend-module-bitbucket-provider` (0.3.18 → [0.3.22-next.1](../../changelogs/@backstage/plugin-auth-backend-module-bitbucket-provider.md#0322-next1))
+
+#### 0.3.22-next.1
+
+##### Patch Changes
+
+- This provider now requires Zod 4.2 or later for its sign-in resolver option schemas. Existing sign-in resolver configuration in `app-config.yaml` stays the same.
+
+### `@backstage/plugin-auth-backend-module-bitbucket-server-provider` (0.2.18 → [0.2.22-next.1](../../changelogs/@backstage/plugin-auth-backend-module-bitbucket-server-provider.md#0222-next1))
+
+#### 0.2.22-next.1
+
+##### Patch Changes
+
+- This provider now requires Zod 4.2 or later for its sign-in resolver option schemas. Existing sign-in resolver configuration in `app-config.yaml` stays the same.
+
+### `@backstage/plugin-auth-backend-module-gcp-iap-provider` (0.4.18 → [0.4.22-next.1](../../changelogs/@backstage/plugin-auth-backend-module-gcp-iap-provider.md#0422-next1))
+
+#### 0.4.22-next.1
+
+##### Patch Changes
+
+- This provider now requires Zod 4.2 or later for its sign-in resolver option schemas. Existing sign-in resolver configuration in `app-config.yaml` stays the same.
 
 #### 0.4.20
 
@@ -3873,7 +4426,13 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`b96ec9e`](https://github.com/backstage/backstage/commit/b96ec9e): Cache Google IAP public verification keys according to the response cache headers to reduce repeated key requests during authentication.
 
-### `@backstage/plugin-auth-backend-module-github-provider` (0.5.6 → [0.5.10-next.0](../../changelogs/@backstage/plugin-auth-backend-module-github-provider.md#0510-next0))
+### `@backstage/plugin-auth-backend-module-github-provider` (0.5.6 → [0.5.10-next.1](../../changelogs/@backstage/plugin-auth-backend-module-github-provider.md#0510-next1))
+
+#### 0.5.10-next.1
+
+##### Patch Changes
+
+- This provider now requires Zod 4.2 or later for its sign-in resolver option schemas. Existing sign-in resolver configuration in `app-config.yaml` stays the same.
 
 #### 0.5.7
 
@@ -3881,7 +4440,23 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`211a61a`](https://github.com/backstage/backstage/commit/211a61a): Deprecated the GitHub username sign-in resolver in favor of the stable user ID resolver. GitHub user ID catalog lookups now require an exact match and handle candidates that differ only by letter casing.
 
-### `@backstage/plugin-auth-backend-module-guest-provider` (0.2.22 → [0.2.26-next.0](../../changelogs/@backstage/plugin-auth-backend-module-guest-provider.md#0226-next0))
+### `@backstage/plugin-auth-backend-module-gitlab-provider` (0.4.6 → [0.4.10-next.1](../../changelogs/@backstage/plugin-auth-backend-module-gitlab-provider.md#0410-next1))
+
+#### 0.4.10-next.1
+
+##### Patch Changes
+
+- This provider now requires Zod 4.2 or later for its sign-in resolver option schemas. Existing sign-in resolver configuration in `app-config.yaml` stays the same.
+
+### `@backstage/plugin-auth-backend-module-google-provider` (0.3.18 → [0.3.22-next.1](../../changelogs/@backstage/plugin-auth-backend-module-google-provider.md#0322-next1))
+
+#### 0.3.22-next.1
+
+##### Patch Changes
+
+- This provider now requires Zod 4.2 or later for its sign-in resolver option schemas. Existing sign-in resolver configuration in `app-config.yaml` stays the same.
+
+### `@backstage/plugin-auth-backend-module-guest-provider` (0.2.22 → [0.2.26-next.1](../../changelogs/@backstage/plugin-auth-backend-module-guest-provider.md#0226-next1))
 
 #### 0.2.24
 
@@ -3895,7 +4470,13 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`c2ea521`](https://github.com/backstage/backstage/commit/c2ea521): Change visibility to auth.providers.guest configuration key to be visible by frontend plugins to align with other authentication providers.
 
-### `@backstage/plugin-auth-backend-module-microsoft-provider` (0.3.18 → [0.3.22-next.0](../../changelogs/@backstage/plugin-auth-backend-module-microsoft-provider.md#0322-next0))
+### `@backstage/plugin-auth-backend-module-microsoft-provider` (0.3.18 → [0.3.22-next.1](../../changelogs/@backstage/plugin-auth-backend-module-microsoft-provider.md#0322-next1))
+
+#### 0.3.22-next.1
+
+##### Patch Changes
+
+- This provider now requires Zod 4.2 or later for its sign-in resolver option schemas. Existing sign-in resolver configuration in `app-config.yaml` stays the same.
 
 #### 0.3.21
 
@@ -3915,7 +4496,21 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`736d84e`](https://github.com/backstage/backstage/commit/736d84e): Use locale-insensitive Unicode casing for consistent string handling across environments.
 
-### `@backstage/plugin-auth-backend-module-oauth2-proxy-provider` (0.3.2 → [0.3.6-next.0](../../changelogs/@backstage/plugin-auth-backend-module-oauth2-proxy-provider.md#036-next0))
+### `@backstage/plugin-auth-backend-module-oauth2-provider` (0.4.18 → [0.4.22-next.1](../../changelogs/@backstage/plugin-auth-backend-module-oauth2-provider.md#0422-next1))
+
+#### 0.4.22-next.1
+
+##### Patch Changes
+
+- This provider now requires Zod 4.2 or later for its sign-in resolver option schemas. Existing sign-in resolver configuration in `app-config.yaml` stays the same.
+
+### `@backstage/plugin-auth-backend-module-oauth2-proxy-provider` (0.3.2 → [0.3.6-next.1](../../changelogs/@backstage/plugin-auth-backend-module-oauth2-proxy-provider.md#036-next1))
+
+#### 0.3.6-next.1
+
+##### Patch Changes
+
+- This provider now requires Zod 4.2 or later for its sign-in resolver option schemas. Existing sign-in resolver configuration in `app-config.yaml` stays the same.
 
 #### 0.3.5
 
@@ -3935,7 +4530,7 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`736d84e`](https://github.com/backstage/backstage/commit/736d84e): Use locale-insensitive Unicode casing for consistent string handling across environments.
 
-### `@backstage/plugin-auth-backend-module-oidc-provider` (0.4.20 → [0.4.24-next.0](../../changelogs/@backstage/plugin-auth-backend-module-oidc-provider.md#0424-next0))
+### `@backstage/plugin-auth-backend-module-oidc-provider` (0.4.20 → [0.4.24-next.1](../../changelogs/@backstage/plugin-auth-backend-module-oidc-provider.md#0424-next1))
 
 #### 0.4.23
 
@@ -3961,7 +4556,31 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`a818233`](https://github.com/backstage/backstage/commit/a818233): Omit email addresses from the default OIDC profile unless the identity provider marks them as verified.
 
-### `@backstage/plugin-auth-backend-module-pinniped-provider` (0.3.17 → [0.3.21-next.0](../../changelogs/@backstage/plugin-auth-backend-module-pinniped-provider.md#0321-next0))
+### `@backstage/plugin-auth-backend-module-okta-provider` (0.2.18 → [0.2.22-next.1](../../changelogs/@backstage/plugin-auth-backend-module-okta-provider.md#0222-next1))
+
+#### 0.2.22-next.1
+
+##### Patch Changes
+
+- This provider now requires Zod 4.2 or later for its sign-in resolver option schemas. Existing sign-in resolver configuration in `app-config.yaml` stays the same.
+
+### `@backstage/plugin-auth-backend-module-onelogin-provider` (0.3.18 → [0.3.22-next.1](../../changelogs/@backstage/plugin-auth-backend-module-onelogin-provider.md#0322-next1))
+
+#### 0.3.22-next.1
+
+##### Patch Changes
+
+- This provider now requires Zod 4.2 or later for its sign-in resolver option schemas. Existing sign-in resolver configuration in `app-config.yaml` stays the same.
+
+### `@backstage/plugin-auth-backend-module-openshift-provider` (0.1.10 → [0.1.14-next.1](../../changelogs/@backstage/plugin-auth-backend-module-openshift-provider.md#0114-next1))
+
+#### 0.1.14-next.1
+
+##### Patch Changes
+
+- This provider now requires Zod 4.2 or later for its sign-in resolver option schemas. Existing sign-in resolver configuration in `app-config.yaml` stays the same.
+
+### `@backstage/plugin-auth-backend-module-pinniped-provider` (0.3.17 → [0.3.21-next.1](../../changelogs/@backstage/plugin-auth-backend-module-pinniped-provider.md#0321-next1))
 
 #### 0.3.20
 
@@ -3981,7 +4600,7 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`623e9d4`](https://github.com/backstage/backstage/commit/623e9d4): Prevented an unavailable Pinniped supervisor during provider startup from causing an unhandled promise rejection before the first authentication request.
 
-### `@backstage/plugin-auth-backend-module-vmware-cloud-provider` (0.5.17 → [0.5.21-next.0](../../changelogs/@backstage/plugin-auth-backend-module-vmware-cloud-provider.md#0521-next0))
+### `@backstage/plugin-auth-backend-module-vmware-cloud-provider` (0.5.17 → [0.5.21-next.1](../../changelogs/@backstage/plugin-auth-backend-module-vmware-cloud-provider.md#0521-next1))
 
 #### 0.5.20
 
@@ -3994,32 +4613,6 @@ verify-patches` to validate Yarn patch references, local patch files,
 ##### Patch Changes
 
 - [`918ca98`](https://github.com/backstage/backstage/commit/918ca98): Updated dependency `jose` to `^6.1.0`. Existing ES256 token issuance and verification are unchanged. ML-DSA algorithms can be used when the runtime supports them.
-
-### `@backstage/plugin-auth-node` (0.7.5 → [0.7.9-next.0](../../changelogs/@backstage/plugin-auth-node.md#079-next0))
-
-#### 0.7.8
-
-##### Patch Changes
-
-- [`918ca98`](https://github.com/backstage/backstage/commit/918ca98): Updated dependency `jose` to `^6.1.0`. Existing ES256 token issuance and verification are unchanged. ML-DSA algorithms can be used when the runtime supports them.
-
-#### 0.7.8-next.0
-
-##### Patch Changes
-
-- [`918ca98`](https://github.com/backstage/backstage/commit/918ca98): Updated dependency `jose` to `^6.1.0`. Existing ES256 token issuance and verification are unchanged. ML-DSA algorithms can be used when the runtime supports them.
-
-#### 0.7.7
-
-##### Patch Changes
-
-- [`9724edd`](https://github.com/backstage/backstage/commit/9724edd): Hardened return URL validation in the OAuth redirect flow. Failed sign-in attempts now return to the configured app URL with the error message, including when the return URL is invalid.
-
-#### 0.7.6
-
-##### Patch Changes
-
-- [`507e65a`](https://github.com/backstage/backstage/commit/507e65a): OAuth profile normalization now respects matching negative email verification information supplied by the provider.
 
 ### `@backstage/plugin-auth-react` (0.1.30 → [0.1.34-next.1](../../changelogs/@backstage/plugin-auth-react.md#0134-next1))
 
@@ -4071,7 +4664,7 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`0c1b8ee`](https://github.com/backstage/backstage/commit/0c1b8ee): Updated the OpenAPI generator tooling to avoid known security vulnerabilities.
 
-### `@backstage/plugin-catalog-backend-module-ai-model` (0.1.3 → [0.1.7-next.0](../../changelogs/@backstage/plugin-catalog-backend-module-ai-model.md#017-next0))
+### `@backstage/plugin-catalog-backend-module-ai-model` (0.1.3 → [0.1.7-next.1](../../changelogs/@backstage/plugin-catalog-backend-module-ai-model.md#017-next1))
 
 #### 0.1.6
 
@@ -4085,7 +4678,7 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`f74cd6a`](https://github.com/backstage/backstage/commit/f74cd6a): Document how to declare relation pairs for custom kinds when using the catalog model layer.
 
-### `@backstage/plugin-catalog-backend-module-aws` (0.4.27 → [0.4.31-next.1](../../changelogs/@backstage/plugin-catalog-backend-module-aws.md#0431-next1))
+### `@backstage/plugin-catalog-backend-module-aws` (0.4.27 → [0.4.31-next.2](../../changelogs/@backstage/plugin-catalog-backend-module-aws.md#0431-next2))
 
 #### 0.4.28
 
@@ -4100,7 +4693,7 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`8b3c83e`](https://github.com/backstage/backstage/commit/8b3c83e): Improved handling of AWS S3 object keys when creating catalog locations.
 
-### `@backstage/plugin-catalog-backend-module-azure` (0.3.21 → [0.3.26-next.1](../../changelogs/@backstage/plugin-catalog-backend-module-azure.md#0326-next1))
+### `@backstage/plugin-catalog-backend-module-azure` (0.3.21 → [0.3.26-next.2](../../changelogs/@backstage/plugin-catalog-backend-module-azure.md#0326-next2))
 
 #### 0.3.26-next.1
 
@@ -4126,7 +4719,7 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`8b3c83e`](https://github.com/backstage/backstage/commit/8b3c83e): Improved handling of Azure Blob Storage blob names when creating catalog locations.
 
-### `@backstage/plugin-catalog-backend-module-bitbucket-cloud` (0.5.14 → [0.5.18-next.1](../../changelogs/@backstage/plugin-catalog-backend-module-bitbucket-cloud.md#0518-next1))
+### `@backstage/plugin-catalog-backend-module-bitbucket-cloud` (0.5.14 → [0.5.18-next.2](../../changelogs/@backstage/plugin-catalog-backend-module-bitbucket-cloud.md#0518-next2))
 
 #### 0.5.17
 
@@ -4136,7 +4729,7 @@ verify-patches` to validate Yarn patch references, local patch files,
 
   The new API needs a credential that identifies a user, for example an Atlassian account email as `username` with an API `token`. The token needs the scopes `read:repository:bitbucket` and `read:workspace:bitbucket`. The old API did not need `read:workspace:bitbucket`. Bitbucket Cloud rejects app passwords, legacy OAuth consumers, and API keys for this API. An API token without `read:workspace:bitbucket` is also rejected with `403`. When that happens, or when code search is not enabled, the provider checks catalog files with the source API instead. Adding `read:workspace:bitbucket` to the API token restores workspace code search.
 
-### `@backstage/plugin-catalog-backend-module-bitbucket-server` (0.5.14 → [0.5.18-next.1](../../changelogs/@backstage/plugin-catalog-backend-module-bitbucket-server.md#0518-next1))
+### `@backstage/plugin-catalog-backend-module-bitbucket-server` (0.5.14 → [0.5.18-next.2](../../changelogs/@backstage/plugin-catalog-backend-module-bitbucket-server.md#0518-next2))
 
 #### 0.5.15
 
@@ -4144,7 +4737,7 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`989db63`](https://github.com/backstage/backstage/commit/989db63): Aligned event-driven catalog updates with the repository filters configured for the Bitbucket Server provider.
 
-### `@backstage/plugin-catalog-backend-module-gitea` (0.1.15 → [0.1.19-next.1](../../changelogs/@backstage/plugin-catalog-backend-module-gitea.md#0119-next1))
+### `@backstage/plugin-catalog-backend-module-gitea` (0.1.15 → [0.1.19-next.2](../../changelogs/@backstage/plugin-catalog-backend-module-gitea.md#0119-next2))
 
 #### 0.1.17
 
@@ -4158,7 +4751,7 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`f181c5f`](https://github.com/backstage/backstage/commit/f181c5f): Fixed the Gitea entity provider registering catalog-info.yaml locations against a hardcoded 'main' branch instead of each repository's actual default branch.
 
-### `@backstage/plugin-catalog-backend-module-github-org` (0.3.25 → [0.3.29-next.0](../../changelogs/@backstage/plugin-catalog-backend-module-github-org.md#0329-next0))
+### `@backstage/plugin-catalog-backend-module-github-org` (0.3.25 → [0.3.29-next.1](../../changelogs/@backstage/plugin-catalog-backend-module-github-org.md#0329-next1))
 
 #### 0.3.28
 
@@ -4172,7 +4765,7 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`d926160`](https://github.com/backstage/backstage/commit/d926160): Added `fetchEmailForGithubApps` config option to the GitHub org entity providers (`GithubOrgEntityProvider` and `GithubMultiOrgEntityProvider`). When enabled, the provider requests the public email field from the GitHub GraphQL API even when using a GitHub App for authentication. By default, the public email is only requested with personal access tokens due to a historical GitHub API limitation that may no longer apply to all instances. If the GitHub instance does not support this, the user sync will fail — only enable it after confirming your GitHub App can access user emails.
 
-### `@backstage/plugin-catalog-backend-module-gitlab` (0.8.7 → [0.8.12-next.1](../../changelogs/@backstage/plugin-catalog-backend-module-gitlab.md#0812-next1))
+### `@backstage/plugin-catalog-backend-module-gitlab` (0.8.7 → [0.8.12-next.2](../../changelogs/@backstage/plugin-catalog-backend-module-gitlab.md#0812-next2))
 
 #### 0.8.12-next.1
 
@@ -4214,7 +4807,7 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`b7db066`](https://github.com/backstage/backstage/commit/b7db066): Fixed a scope validation issue in GitLab organization discovery.
 
-### `@backstage/plugin-catalog-backend-module-msgraph` (0.10.5 → [0.10.9-next.0](../../changelogs/@backstage/plugin-catalog-backend-module-msgraph.md#0109-next0))
+### `@backstage/plugin-catalog-backend-module-msgraph` (0.10.5 → [0.10.9-next.1](../../changelogs/@backstage/plugin-catalog-backend-module-msgraph.md#0109-next1))
 
 #### 0.10.6
 
@@ -4229,7 +4822,7 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`7ac10da`](https://github.com/backstage/backstage/commit/7ac10da): Fixed accumulating abort listeners on `MicrosoftGraphClient`.
 
-### `@backstage/plugin-catalog-backend-module-puppetdb` (0.2.25 → [0.2.29-next.0](../../changelogs/@backstage/plugin-catalog-backend-module-puppetdb.md#0229-next0))
+### `@backstage/plugin-catalog-backend-module-puppetdb` (0.2.25 → [0.2.29-next.1](../../changelogs/@backstage/plugin-catalog-backend-module-puppetdb.md#0229-next1))
 
 #### 0.2.26
 
@@ -4237,7 +4830,14 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`736d84e`](https://github.com/backstage/backstage/commit/736d84e): Use locale-insensitive Unicode casing for consistent string handling across environments.
 
-### `@backstage/plugin-catalog-backend-module-unprocessed` (0.6.15 → [0.6.19-next.0](../../changelogs/@backstage/plugin-catalog-backend-module-unprocessed.md#0619-next0))
+### `@backstage/plugin-catalog-backend-module-unprocessed` (0.6.15 → [0.6.19-next.1](../../changelogs/@backstage/plugin-catalog-backend-module-unprocessed.md#0619-next1))
+
+#### 0.6.19-next.1
+
+##### Patch Changes
+
+- [`bc0e08e`](https://github.com/backstage/backstage/commit/bc0e08e): Pending and failed entities are now listed correctly when an entity has been deleted and created again.
+- [`0de89aa`](https://github.com/backstage/backstage/commit/0de89aa): Declared the peer dependencies that their dependencies require, so these packages work with package managers that don't hoist dependencies, such as pnpm.
 
 #### 0.6.19-next.0
 
@@ -4256,26 +4856,6 @@ verify-patches` to validate Yarn patch references, local patch files,
 ##### Patch Changes
 
 - [`af39b90`](https://github.com/backstage/backstage/commit/af39b90): Fixed pending entities being returned without their entity ID and entity ref.
-
-### `@backstage/plugin-catalog-graph` (0.6.7 → [0.6.11-next.1](../../changelogs/@backstage/plugin-catalog-graph.md#0611-next1))
-
-#### 0.6.10
-
-##### Patch Changes
-
-- [`4bbc7a9`](https://github.com/backstage/backstage/commit/4bbc7a9): Removed explicit support for React 17: the peer dependency range for `react`, `react-dom` and `@types/react` is now `^18.0.0`. React 17 is no longer tested or guaranteed to work, although it may continue to work in some cases. See the [migration guide](https://backstage.io/docs/frontend-system/architecture/migrations#157).
-
-#### 0.6.9
-
-##### Patch Changes
-
-- [`cc7eccf`](https://github.com/backstage/backstage/commit/cc7eccf): The catalog graph page in the new frontend system no longer renders its own legacy header, and instead uses the page header provided by the app. Apps that use the old frontend system are not affected.
-
-#### 0.6.8
-
-##### Patch Changes
-
-- [`736d84e`](https://github.com/backstage/backstage/commit/736d84e): Use locale-insensitive Unicode casing for consistent string handling across environments.
 
 ### `@backstage/plugin-catalog-import` (0.13.17 → [0.13.21-next.1](../../changelogs/@backstage/plugin-catalog-import.md#01321-next1))
 
@@ -4333,7 +4913,13 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`d421187`](https://github.com/backstage/backstage/commit/d421187): Reduced the initial app bundle size by loading page and optional UI implementations only when their extensions render.
 
-### `@backstage/plugin-config-schema` (0.1.83 → [0.1.87-next.1](../../changelogs/@backstage/plugin-config-schema.md#0187-next1))
+### `@backstage/plugin-config-schema` (0.1.83 → [0.1.87-next.2](../../changelogs/@backstage/plugin-config-schema.md#0187-next2))
+
+#### 0.1.87-next.2
+
+##### Patch Changes
+
+- [`bc202d5`](https://github.com/backstage/backstage/commit/bc202d5): Fixed published type declarations that imported packages not declared as dependencies, which could fail to resolve with package managers that don't hoist dependencies, such as pnpm.
 
 #### 0.1.86
 
@@ -4454,7 +5040,7 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`b03427c`](https://github.com/backstage/backstage/commit/b03427c): Updated dependency `@google-cloud/pubsub` to `^6.3.2`. The new version requires Node.js 22 or later, which matches the Node.js versions that Backstage supports.
 
-### `@backstage/plugin-home` (0.9.9 → [0.9.13-next.1](../../changelogs/@backstage/plugin-home.md#0913-next1))
+### `@backstage/plugin-home` (0.9.9 → [0.9.13-next.2](../../changelogs/@backstage/plugin-home.md#0913-next2))
 
 #### 0.9.12
 
@@ -4477,7 +5063,13 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`d421187`](https://github.com/backstage/backstage/commit/d421187): Reduced the initial app bundle size by loading page and optional UI implementations only when their extensions render.
 
-### `@backstage/plugin-home-react` (0.1.41 → [0.1.45-next.1](../../changelogs/@backstage/plugin-home-react.md#0145-next1))
+### `@backstage/plugin-home-react` (0.1.41 → [0.1.45-next.2](../../changelogs/@backstage/plugin-home-react.md#0145-next2))
+
+#### 0.1.45-next.2
+
+##### Patch Changes
+
+- [`bc202d5`](https://github.com/backstage/backstage/commit/bc202d5): Fixed published type declarations that imported packages not declared as dependencies, which could fail to resolve with package managers that don't hoist dependencies, such as pnpm.
 
 #### 0.1.44
 
@@ -4491,7 +5083,13 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`cd4a9c7`](https://github.com/backstage/backstage/commit/cd4a9c7): Fixed `CardExtension` to avoid requiring app context when a custom `Renderer` is provided.
 
-### `@backstage/plugin-kubernetes` (0.12.22 → [0.12.26-next.1](../../changelogs/@backstage/plugin-kubernetes.md#01226-next1))
+### `@backstage/plugin-kubernetes` (0.12.22 → [0.12.26-next.2](../../changelogs/@backstage/plugin-kubernetes.md#01226-next2))
+
+#### 0.12.26-next.2
+
+##### Patch Changes
+
+- [`bc202d5`](https://github.com/backstage/backstage/commit/bc202d5): Fixed published type declarations that imported packages not declared as dependencies, which could fail to resolve with package managers that don't hoist dependencies, such as pnpm.
 
 #### 0.12.25
 
@@ -4511,110 +5109,7 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`83f34f2`](https://github.com/backstage/backstage/commit/83f34f2): The Kubernetes entity content no longer loads its UI until the tab is opened, keeping it out of the initial bundle. Tab visibility is now an entity filter predicate that can be overridden through app config, and entities with an empty Kubernetes annotation now show the tab where previously it was hidden.
 
-### `@backstage/plugin-kubernetes-backend` (0.21.10 → [0.21.16-next.0](../../changelogs/@backstage/plugin-kubernetes-backend.md#02116-next0))
-
-#### 0.21.16-next.0
-
-##### Patch Changes
-
-- [`c60748e`](https://github.com/backstage/backstage/commit/c60748e): Resource types that return a 404 from the Kubernetes API (for example, custom resource definitions not installed on a cluster) are now silently skipped instead of surfacing as errors in the UI. Other error codes (401, 403, 5xx) continue to be reported normally.
-
-#### 0.21.15
-
-##### Patch Changes
-
-- Bumped version to account for a patch release.
-
-#### 0.21.13
-
-##### Patch Changes
-
-- [`68abde4`](https://github.com/backstage/backstage/commit/68abde4): Allow AWS Kubernetes clusters to select credentials from a configured AWS account without assuming another role. Set `kubernetes.io/aws-account-id` in the cluster's auth metadata to use that account's credentials directly, including credentials obtained through web identity federation.
-- [`0915584`](https://github.com/backstage/backstage/commit/0915584): Kubernetes proxy: stop forwarding the caller's `Authorization` and `Cookie` headers to the target cluster. Upstream requests now carry only credentials from the configured auth strategy or the `Backstage-Kubernetes-Authorization` header.
-
-#### 0.21.13-next.1
-
-##### Patch Changes
-
-- [`68abde4`](https://github.com/backstage/backstage/commit/68abde4): Allow AWS Kubernetes clusters to select credentials from a configured AWS account without assuming another role. Set `kubernetes.io/aws-account-id` in the cluster's auth metadata to use that account's credentials directly, including credentials obtained through web identity federation.
-
-#### 0.21.12
-
-##### Patch Changes
-
-- [`66f8cf8`](https://github.com/backstage/backstage/commit/66f8cf8): Replace deprecated `createPermissionIntegrationRouter` API call with `permissionsRegistry`
-- [`b3292fc`](https://github.com/backstage/backstage/commit/b3292fc): Declare the existing per-cluster `assumeRole` and `externalId` options in the configuration schema so schema-generated configuration forms can expose AWS IAM role authentication settings. External IDs are marked as secrets.
-
-#### 0.21.12-next.2
-
-##### Patch Changes
-
-- [`b3292fc`](https://github.com/backstage/backstage/commit/b3292fc): Declare the existing per-cluster `assumeRole` and `externalId` options in the configuration schema so schema-generated configuration forms can expose AWS IAM role authentication settings. External IDs are marked as secrets.
-
-#### 0.21.11
-
-##### Patch Changes
-
-- [`736d84e`](https://github.com/backstage/backstage/commit/736d84e): Use locale-insensitive Unicode casing for consistent string handling across environments.
-- [`1d7b704`](https://github.com/backstage/backstage/commit/1d7b704): Reject unsupported service account authentication in catalog-provided cluster definitions.
-- [`b11c9b4`](https://github.com/backstage/backstage/commit/b11c9b4): Improved entity resolution on the deprecated services endpoint.
-- [`5268d63`](https://github.com/backstage/backstage/commit/5268d63): Migrated tests from MSW v1 to MSW v2.
-- [`ad8f2a8`](https://github.com/backstage/backstage/commit/ad8f2a8): Added actions to get kubernetes clusters and entity resources
-- [`28bdf75`](https://github.com/backstage/backstage/commit/28bdf75): Improved handling of Kubernetes resource response data.
-- [`97a7e8e`](https://github.com/backstage/backstage/commit/97a7e8e): The catalog cluster locator now validates Kubernetes API server URLs to block SSRF targets (non-public addresses, cloud metadata endpoints, and non-HTTPS URLs by default). Operators may list trusted hostnames in `dangerouslyAllowClusterUrls` on the catalog locator method to permit HTTP or non-public addresses for those hosts only (for example local minikube). Catalog entities cannot use the `serviceAccount` auth provider, cannot enable TLS verification skipping unless `dangerouslyAllowSkipTLSVerify` is set on the locator method, and only permitted annotations are passed through as auth metadata. Kubernetes API fetches no longer follow HTTP redirects automatically.
-- [`d9a57de`](https://github.com/backstage/backstage/commit/d9a57de): Add `KubernetesWatcher` interface for streaming Kubernetes resource changes via an async iterator. The watcher is separated from `KubernetesFetcher` because watching is a long-lived streaming connection that only works with server-side auth providers. Watch supports all event types (ADDED, MODIFIED, DELETED, BOOKMARK, ERROR) with errors yielded as data rather than thrown.
-
-#### 0.21.11-next.2
-
-##### Patch Changes
-
-- [`5268d63`](https://github.com/backstage/backstage/commit/5268d63): Migrated tests from MSW v1 to MSW v2.
-- [`97a7e8e`](https://github.com/backstage/backstage/commit/97a7e8e): The catalog cluster locator now validates Kubernetes API server URLs to block SSRF targets (non-public addresses, cloud metadata endpoints, and non-HTTPS URLs by default). Operators may list trusted hostnames in `dangerouslyAllowClusterUrls` on the catalog locator method to permit HTTP or non-public addresses for those hosts only (for example local minikube). Catalog entities cannot use the `serviceAccount` auth provider, cannot enable TLS verification skipping unless `dangerouslyAllowSkipTLSVerify` is set on the locator method, and only permitted annotations are passed through as auth metadata. Kubernetes API fetches no longer follow HTTP redirects automatically.
-
-#### 0.21.11-next.1
-
-##### Patch Changes
-
-- [`1d7b704`](https://github.com/backstage/backstage/commit/1d7b704): Reject unsupported service account authentication in catalog-provided cluster definitions.
-- [`28bdf75`](https://github.com/backstage/backstage/commit/28bdf75): Improved handling of Kubernetes resource response data.
-
-### `@backstage/plugin-kubernetes-common` (0.9.12 → [0.9.15](../../changelogs/@backstage/plugin-kubernetes-common.md#0915))
-
-#### 0.9.15
-
-##### Patch Changes
-
-- [`68abde4`](https://github.com/backstage/backstage/commit/68abde4): Allow AWS Kubernetes clusters to select credentials from a configured AWS account without assuming another role. Set `kubernetes.io/aws-account-id` in the cluster's auth metadata to use that account's credentials directly, including credentials obtained through web identity federation.
-- [`ca14116`](https://github.com/backstage/backstage/commit/ca14116): Moved `kubernetes-models` and `@kubernetes-models/apimachinery` to dev dependencies, since they are only used for types. Backends no longer install `kubernetes-models` through `@backstage/plugin-kubernetes-common`.
-
-#### 0.9.13
-
-##### Patch Changes
-
-- [`d9a57de`](https://github.com/backstage/backstage/commit/d9a57de): Add `KubernetesWatcher` interface for streaming Kubernetes resource changes via an async iterator. The watcher is separated from `KubernetesFetcher` because watching is a long-lived streaming connection that only works with server-side auth providers. Watch supports all event types (ADDED, MODIFIED, DELETED, BOOKMARK, ERROR) with errors yielded as data rather than thrown.
-
-### `@backstage/plugin-kubernetes-node` (0.4.7 → [0.4.11-next.0](../../changelogs/@backstage/plugin-kubernetes-node.md#0411-next0))
-
-#### 0.4.8
-
-##### Patch Changes
-
-- [`5268d63`](https://github.com/backstage/backstage/commit/5268d63): Migrated tests from MSW v1 to MSW v2.
-- [`d9a57de`](https://github.com/backstage/backstage/commit/d9a57de): Add `KubernetesWatcher` interface for streaming Kubernetes resource changes via an async iterator. The watcher is separated from `KubernetesFetcher` because watching is a long-lived streaming connection that only works with server-side auth providers. Watch supports all event types (ADDED, MODIFIED, DELETED, BOOKMARK, ERROR) with errors yielded as data rather than thrown.
-
-#### 0.4.8-next.2
-
-##### Patch Changes
-
-- [`5268d63`](https://github.com/backstage/backstage/commit/5268d63): Migrated tests from MSW v1 to MSW v2.
-
-#### 0.4.8-next.0
-
-##### Patch Changes
-
-- [`d9a57de`](https://github.com/backstage/backstage/commit/d9a57de): Add `KubernetesWatcher` interface for streaming Kubernetes resource changes via an async iterator. The watcher is separated from `KubernetesFetcher` because watching is a long-lived streaming connection that only works with server-side auth providers. Watch supports all event types (ADDED, MODIFIED, DELETED, BOOKMARK, ERROR) with errors yielded as data rather than thrown.
-
-### `@backstage/plugin-mcp-actions-backend` (0.2.1 → [0.2.5-next.0](../../changelogs/@backstage/plugin-mcp-actions-backend.md#025-next0))
+### `@backstage/plugin-mcp-actions-backend` (0.2.1 → [0.2.5-next.1](../../changelogs/@backstage/plugin-mcp-actions-backend.md#025-next1))
 
 #### 0.2.4
 
@@ -4641,7 +5136,7 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`4a27653`](https://github.com/backstage/backstage/commit/4a27653): The default MCP server at `/api/mcp-actions/v1` is now always exposed. Previously, configuring `mcpActions.servers` replaced it, so the default endpoint was no longer served once a single named server was added. Named servers are now subsets of the default one, which continues to expose every registered action, so the same action can be exposed both there and on as many named servers as you like.
 
-### `@backstage/plugin-mui-to-bui` (0.2.10 → [0.2.14-next.0](../../changelogs/@backstage/plugin-mui-to-bui.md#0214-next0))
+### `@backstage/plugin-mui-to-bui` (0.2.10 → [0.2.14-next.1](../../changelogs/@backstage/plugin-mui-to-bui.md#0214-next1))
 
 #### 0.2.13
 
@@ -4661,7 +5156,7 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`701eaf4`](https://github.com/backstage/backstage/commit/701eaf4): The text now points to the main documentation instead of repeating information here.
 
-### `@backstage/plugin-notifications-backend` (0.6.8 → [0.6.12-next.0](../../changelogs/@backstage/plugin-notifications-backend.md#0612-next0))
+### `@backstage/plugin-notifications-backend` (0.6.8 → [0.6.12-next.1](../../changelogs/@backstage/plugin-notifications-backend.md#0612-next1))
 
 #### 0.6.11
 
@@ -4694,7 +5189,13 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`736d84e`](https://github.com/backstage/backstage/commit/736d84e): Use locale-insensitive Unicode casing for consistent string handling across environments.
 
-### `@backstage/plugin-notifications-backend-module-email` (0.3.24 → [0.3.28-next.0](../../changelogs/@backstage/plugin-notifications-backend-module-email.md#0328-next0))
+### `@backstage/plugin-notifications-backend-module-email` (0.3.24 → [0.3.28-next.1](../../changelogs/@backstage/plugin-notifications-backend-module-email.md#0328-next1))
+
+#### 0.3.28-next.1
+
+##### Patch Changes
+
+- [`9a54851`](https://github.com/backstage/backstage/commit/9a54851): The default email template now HTML-escapes notification descriptions and links, so markup in a notification is shown as text instead of being rendered in the email body. Line breaks in descriptions are kept. Custom template renderers still receive the raw notification data and must escape values themselves.
 
 #### 0.3.26
 
@@ -4728,7 +5229,7 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`2a19159`](https://github.com/backstage/backstage/commit/2a19159): Hardened notification email delivery with format validation and optional `allowedEmailDomains`. Invalid or disallowed addresses are skipped; `allowlistEmailAddresses` and `denylistEmailAddresses` match case-insensitively, allowlist still overrides the domain list, and denied addresses win last.
 
-### `@backstage/plugin-notifications-backend-module-slack` (0.4.5 → [0.4.9-next.0](../../changelogs/@backstage/plugin-notifications-backend-module-slack.md#049-next0))
+### `@backstage/plugin-notifications-backend-module-slack` (0.4.5 → [0.4.9-next.1](../../changelogs/@backstage/plugin-notifications-backend-module-slack.md#049-next1))
 
 #### 0.4.8
 
@@ -4771,7 +5272,13 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`4bbc7a9`](https://github.com/backstage/backstage/commit/4bbc7a9): Removed explicit support for React 17: the peer dependency range for `react`, `react-dom` and `@types/react` is now `^18.0.0`. React 17 is no longer tested or guaranteed to work, although it may continue to work in some cases. See the [migration guide](https://backstage.io/docs/frontend-system/architecture/migrations#157).
 
-### `@backstage/plugin-permission-react` (0.5.4 → [0.5.8-next.0](../../changelogs/@backstage/plugin-permission-react.md#058-next0))
+### `@backstage/plugin-permission-react` (0.5.4 → [0.5.8-next.1](../../changelogs/@backstage/plugin-permission-react.md#058-next1))
+
+#### 0.5.8-next.1
+
+##### Patch Changes
+
+- [`1dd1e39`](https://github.com/backstage/backstage/commit/1dd1e39): Added `react-router-dom` (`^6.30.2`) as a peer dependency. Their dependencies already required it from the app, and declaring it lets package managers that don't hoist dependencies, such as pnpm, pass the app's copy on.
 
 #### 0.5.7
 
@@ -4779,7 +5286,13 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`4bbc7a9`](https://github.com/backstage/backstage/commit/4bbc7a9): Removed explicit support for React 17: the peer dependency range for `react`, `react-dom` and `@types/react` is now `^18.0.0`. React 17 is no longer tested or guaranteed to work, although it may continue to work in some cases. See the [migration guide](https://backstage.io/docs/frontend-system/architecture/migrations#157).
 
-### `@backstage/plugin-proxy-backend` (0.6.17 → [0.6.21-next.0](../../changelogs/@backstage/plugin-proxy-backend.md#0621-next0))
+### `@backstage/plugin-proxy-backend` (0.6.17 → [0.6.21-next.1](../../changelogs/@backstage/plugin-proxy-backend.md#0621-next1))
+
+#### 0.6.21-next.1
+
+##### Patch Changes
+
+- [`0de89aa`](https://github.com/backstage/backstage/commit/0de89aa): Declared the peer dependencies that their dependencies require, so these packages work with package managers that don't hoist dependencies, such as pnpm.
 
 #### 0.6.18
 
@@ -4795,7 +5308,7 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`42580a2`](https://github.com/backstage/backstage/commit/42580a2): Improved request path handling in the proxy-backend.
 
-### `@backstage/plugin-scaffolder-backend-module-azure` (0.2.25 → [0.2.29-next.1](../../changelogs/@backstage/plugin-scaffolder-backend-module-azure.md#0229-next1))
+### `@backstage/plugin-scaffolder-backend-module-azure` (0.2.25 → [0.2.29-next.2](../../changelogs/@backstage/plugin-scaffolder-backend-module-azure.md#0229-next2))
 
 #### 0.2.26
 
@@ -4809,7 +5322,7 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`bbba6b5`](https://github.com/backstage/backstage/commit/bbba6b5): Added support for requiring user-provided credentials for Azure DevOps mutation actions when `scaffolder.requireScmUserCredentials` is enabled.
 
-### `@backstage/plugin-scaffolder-backend-module-bitbucket-cloud` (0.3.10 → [0.3.14-next.1](../../changelogs/@backstage/plugin-scaffolder-backend-module-bitbucket-cloud.md#0314-next1))
+### `@backstage/plugin-scaffolder-backend-module-bitbucket-cloud` (0.3.10 → [0.3.14-next.2](../../changelogs/@backstage/plugin-scaffolder-backend-module-bitbucket-cloud.md#0314-next2))
 
 #### 0.3.11
 
@@ -4825,7 +5338,7 @@ verify-patches` to validate Yarn patch references, local patch files,
 - [`40c64a0`](https://github.com/backstage/backstage/commit/40c64a0): Fixed a security issue in pull request workspace handling.
 - [`bbba6b5`](https://github.com/backstage/backstage/commit/bbba6b5): Added support for requiring user-provided credentials for Bitbucket Cloud mutation actions when `scaffolder.requireScmUserCredentials` is enabled.
 
-### `@backstage/plugin-scaffolder-backend-module-bitbucket-server` (0.2.25 → [0.2.29-next.1](../../changelogs/@backstage/plugin-scaffolder-backend-module-bitbucket-server.md#0229-next1))
+### `@backstage/plugin-scaffolder-backend-module-bitbucket-server` (0.2.25 → [0.2.29-next.2](../../changelogs/@backstage/plugin-scaffolder-backend-module-bitbucket-server.md#0229-next2))
 
 #### 0.2.26
 
@@ -4841,7 +5354,7 @@ verify-patches` to validate Yarn patch references, local patch files,
 - [`40c64a0`](https://github.com/backstage/backstage/commit/40c64a0): Fixed a security issue in pull request workspace handling.
 - [`bbba6b5`](https://github.com/backstage/backstage/commit/bbba6b5): Added support for requiring user-provided credentials for Bitbucket Server mutation actions when `scaffolder.requireScmUserCredentials` is enabled.
 
-### `@backstage/plugin-scaffolder-backend-module-confluence-to-markdown` (0.3.25 → [0.3.29-next.1](../../changelogs/@backstage/plugin-scaffolder-backend-module-confluence-to-markdown.md#0329-next1))
+### `@backstage/plugin-scaffolder-backend-module-confluence-to-markdown` (0.3.25 → [0.3.29-next.2](../../changelogs/@backstage/plugin-scaffolder-backend-module-confluence-to-markdown.md#0329-next2))
 
 #### 0.3.28
 
@@ -4863,7 +5376,24 @@ verify-patches` to validate Yarn patch references, local patch files,
 - [`6e11531`](https://github.com/backstage/backstage/commit/6e11531): Improve handling of imported Confluence attachments
 - [`3026628`](https://github.com/backstage/backstage/commit/3026628): Validate repository file paths before transforming Confluence content.
 
-### `@backstage/plugin-scaffolder-node-test-utils` (0.3.14 → [0.3.18-next.0](../../changelogs/@backstage/plugin-scaffolder-node-test-utils.md#0318-next0))
+### `@backstage/plugin-scaffolder-backend-module-cookiecutter` (0.3.26 → [0.3.30-next.2](../../changelogs/@backstage/plugin-scaffolder-backend-module-cookiecutter.md#0330-next2))
+
+#### 0.3.30-next.2
+
+##### Patch Changes
+
+- [`bc202d5`](https://github.com/backstage/backstage/commit/bc202d5): Fixed published type declarations that imported packages not declared as dependencies, which could fail to resolve with package managers that don't hoist dependencies, such as pnpm.
+
+### `@backstage/plugin-scaffolder-backend-module-yeoman` (0.4.25 → [0.4.29-next.1](../../changelogs/@backstage/plugin-scaffolder-backend-module-yeoman.md#0429-next1))
+
+#### 0.4.29-next.1
+
+##### Patch Changes
+
+- [`0de89aa`](https://github.com/backstage/backstage/commit/0de89aa): Declared the peer dependencies that their dependencies require, so these packages work with package managers that don't hoist dependencies, such as pnpm.
+- [`0de89aa`](https://github.com/backstage/backstage/commit/0de89aa): Moved `@backstage/plugin-scaffolder-node-test-utils` to the development dependencies, since only the tests use it.
+
+### `@backstage/plugin-scaffolder-node-test-utils` (0.3.14 → [0.3.18-next.1](../../changelogs/@backstage/plugin-scaffolder-node-test-utils.md#0318-next1))
 
 #### 0.3.17
 
@@ -4871,7 +5401,7 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`4bbc7a9`](https://github.com/backstage/backstage/commit/4bbc7a9): Removed explicit support for React 17: the peer dependency range for `react`, `react-dom` and `@types/react` is now `^18.0.0`. React 17 is no longer tested or guaranteed to work, although it may continue to work in some cases. See the [migration guide](https://backstage.io/docs/frontend-system/architecture/migrations#157).
 
-### `@backstage/plugin-search-backend-module-catalog` (0.3.18 → [0.3.22-next.0](../../changelogs/@backstage/plugin-search-backend-module-catalog.md#0322-next0))
+### `@backstage/plugin-search-backend-module-catalog` (0.3.18 → [0.3.22-next.1](../../changelogs/@backstage/plugin-search-backend-module-catalog.md#0322-next1))
 
 #### 0.3.19
 
@@ -4926,7 +5456,7 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`7535616`](https://github.com/backstage/backstage/commit/7535616): Fixed PostgreSQL search highlighting when configured delimiters or selection tags contain punctuation that requires quoting.
 
-### `@backstage/plugin-search-backend-module-techdocs` (0.4.17 → [0.4.21-next.0](../../changelogs/@backstage/plugin-search-backend-module-techdocs.md#0421-next0))
+### `@backstage/plugin-search-backend-module-techdocs` (0.4.17 → [0.4.21-next.1](../../changelogs/@backstage/plugin-search-backend-module-techdocs.md#0421-next1))
 
 #### 0.4.18
 
@@ -4988,7 +5518,7 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`45b0b89`](https://github.com/backstage/backstage/commit/45b0b89): Added a new `techdocs.actions.read` permission, available from the `/alpha` entry point, which controls access to the TechDocs actions registered with the Actions Registry.
 
-### `@backstage/plugin-user-settings` (0.9.6 → [0.9.10-next.1](../../changelogs/@backstage/plugin-user-settings.md#0910-next1))
+### `@backstage/plugin-user-settings` (0.9.6 → [0.9.10-next.2](../../changelogs/@backstage/plugin-user-settings.md#0910-next2))
 
 #### 0.9.9
 
@@ -5009,7 +5539,7 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`d421187`](https://github.com/backstage/backstage/commit/d421187): Reduced the initial app bundle size by loading page and optional UI implementations only when their extensions render.
 
-### `@backstage/plugin-user-settings-backend` (0.4.6 → [0.4.10-next.0](../../changelogs/@backstage/plugin-user-settings-backend.md#0410-next0))
+### `@backstage/plugin-user-settings-backend` (0.4.6 → [0.4.10-next.1](../../changelogs/@backstage/plugin-user-settings-backend.md#0410-next1))
 
 #### 0.4.9
 
@@ -5017,7 +5547,17 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`6a0de59`](https://github.com/backstage/backstage/commit/6a0de59): Backend plugins now locate their database migrations relative to their own package directory, without requiring the package to be resolvable by name.
 
-### `@backstage/repo-tools` (0.19.0 → [0.19.4-next.1](../../changelogs/@backstage/repo-tools.md#0194-next1))
+### `@backstage/repo-tools` (0.19.0 → [0.19.4-next.2](../../changelogs/@backstage/repo-tools.md#0194-next2))
+
+#### 0.19.4-next.2
+
+##### Patch Changes
+
+- [`8c817ed`](https://github.com/backstage/backstage/commit/8c817ed): OpenAPI generation no longer fails on duplicate or unused imports in generated server and client code. Imports in generated files are now organized with TypeScript before ESLint fixes are applied.
+- [`ee283d0`](https://github.com/backstage/backstage/commit/ee283d0): The `knip-reports` command no longer reports `@backstage/eslint-plugin`, `eslint-plugin-import`, `eslint-plugin-jest` and `eslint-plugin-unused-imports` as unused dependencies. The ESLint configuration of `@backstage/cli` loads these plugins in a way that knip can't detect.
+- [`9c800c1`](https://github.com/backstage/backstage/commit/9c800c1): The OpenAPI schema commands now find their bundled templates and the OpenAPI generator when dependencies are not hoisted, for example when installed with pnpm without hoisting or with its global virtual store.
+- [`63779d8`](https://github.com/backstage/backstage/commit/63779d8): SQL reports now include the triggers of each table and the functions that the migrations create, and the check that each migration can be reverted now also covers them.
+- [`cf9583d`](https://github.com/backstage/backstage/commit/cf9583d): Updated the `tar` dependency to version 8, which fixes a number of security issues in reading and extracting archives. The produced archives are unchanged.
 
 #### 0.19.4-next.1
 
@@ -5104,7 +5644,13 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`bf1f82d`](https://github.com/backstage/backstage/commit/bf1f82d): Added the required OpenAPI types dependency for Swagger Parser.
 
-### `@backstage/theme` (0.7.3 → [0.7.4](../../changelogs/@backstage/theme.md#074))
+### `@backstage/theme` (0.7.3 → [0.7.5-next.0](../../changelogs/@backstage/theme.md#075-next0))
+
+#### 0.7.5-next.0
+
+##### Patch Changes
+
+- [`bc202d5`](https://github.com/backstage/backstage/commit/bc202d5): Fixed published type declarations that imported packages not declared as dependencies, which could fail to resolve with package managers that don't hoist dependencies, such as pnpm.
 
 #### 0.7.4
 
@@ -5114,7 +5660,7 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 ## Other minor version bumps
 
-### `@backstage/app-defaults` (1.7.11 → [1.8.1-next.1](../../changelogs/@backstage/app-defaults.md#181-next1))
+### `@backstage/app-defaults` (1.7.11 → [1.8.1-next.2](../../changelogs/@backstage/app-defaults.md#181-next2))
 
 #### 1.8.0
 
@@ -5164,7 +5710,17 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`e956084`](https://github.com/backstage/backstage/commit/e956084): Added an `instanceId` option to `createSpecializedBackend`. Each backend instance uses a random UUID by default.
 
-### `@backstage/backend-test-utils` (1.11.6 → [1.12.1-next.1](../../changelogs/@backstage/backend-test-utils.md#1121-next1))
+### `@backstage/backend-test-utils` (1.11.6 → [1.13.0-next.2](../../changelogs/@backstage/backend-test-utils.md#1130-next2))
+
+#### 1.13.0-next.2
+
+##### Minor Changes
+
+- [`4d72f49`](https://github.com/backstage/backstage/commit/4d72f49): PostgreSQL test IDs such as `POSTGRES_18` now use a matching installation of `embedded-postgres` or a versioned npm alias such as `embedded-postgres-18`. Configured connection strings take precedence, and Docker remains the fallback for other versions. When tests run as root, the embedded server runs as an existing unprivileged user.
+
+##### Patch Changes
+
+- [`9a0f1af`](https://github.com/backstage/backstage/commit/9a0f1af): Test databases created by `TestDatabases` now close idle connections after a quarter of a second instead of five seconds. Test files that create many databases no longer keep large numbers of idle connections open, which could exceed the database server's connection limit and fail tests with errors such as `sorry, too many clients already`.
 
 #### 1.12.0
 
@@ -5220,7 +5776,7 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`05d03ee`](https://github.com/backstage/backstage/commit/05d03ee): Increased the test database cleanup timeout to 60 seconds to reduce timeout failures when using Docker.
 
-### `@backstage/dev-utils` (1.1.26 → [1.2.1-next.1](../../changelogs/@backstage/dev-utils.md#121-next1))
+### `@backstage/dev-utils` (1.1.26 → [1.2.1-next.2](../../changelogs/@backstage/dev-utils.md#121-next2))
 
 #### 1.2.0
 
@@ -5321,7 +5877,13 @@ verify-patches` to validate Yarn patch references, local patch files,
 - [`7150117`](https://github.com/backstage/backstage/commit/7150117): Updated internal Azure DevOps imports to avoid a circular module dependency.
 - [`e895def`](https://github.com/backstage/backstage/commit/e895def): Fixed handling of GitLab URLs for instances configured with a relative base path.
 
-### `@backstage/integration-react` (1.2.21 → [1.3.1-next.1](../../changelogs/@backstage/integration-react.md#131-next1))
+### `@backstage/integration-react` (1.2.21 → [1.3.1-next.2](../../changelogs/@backstage/integration-react.md#131-next2))
+
+#### 1.3.1-next.2
+
+##### Patch Changes
+
+- [`bc202d5`](https://github.com/backstage/backstage/commit/bc202d5): Fixed published type declarations that imported packages not declared as dependencies, which could fail to resolve with package managers that don't hoist dependencies, such as pnpm.
 
 #### 1.3.0
 
@@ -5333,7 +5895,14 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`4c662c9`](https://github.com/backstage/backstage/commit/4c662c9): Removed this package's direct Material UI v4 dependencies. SCM integrations without a registered system icon now use a Remix code icon as the fallback.
 
-### `@backstage/plugin-catalog` (2.0.8 → [2.1.1-next.1](../../changelogs/@backstage/plugin-catalog.md#211-next1))
+### `@backstage/plugin-catalog` (2.0.8 → [2.1.1-next.2](../../changelogs/@backstage/plugin-catalog.md#211-next2))
+
+#### 2.1.1-next.2
+
+##### Patch Changes
+
+- [`bc202d5`](https://github.com/backstage/backstage/commit/bc202d5): Fixed published type declarations that imported packages not declared as dependencies, which could fail to resolve with package managers that don't hoist dependencies, such as pnpm.
+- [`629e6fc`](https://github.com/backstage/backstage/commit/629e6fc): Fixed an issue where `<EntitySwitch>` with async conditions, such as `hasCatalogProcessingErrors`, could repeatedly call the catalog and leave the page stuck in a loading state. Conditions are now only evaluated again when the entity or the conditions themselves change, not on every re-render of the parent. When the entity is refreshed, the current content stays visible while async conditions are evaluated again, rather than being unmounted.
 
 #### 2.1.1-next.1
 
@@ -5422,7 +5991,13 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`305e2f7`](https://github.com/backstage/backstage/commit/305e2f7): Added permissions for reading and managing catalog ingestion providers.
 
-### `@backstage/plugin-scaffolder` (1.38.2 → [1.41.1-next.1](../../changelogs/@backstage/plugin-scaffolder.md#1411-next1))
+### `@backstage/plugin-scaffolder` (1.38.2 → [1.41.1-next.2](../../changelogs/@backstage/plugin-scaffolder.md#1411-next2))
+
+#### 1.41.1-next.2
+
+##### Patch Changes
+
+- [`96b9610`](https://github.com/backstage/backstage/commit/96b9610): Declared runtime dependencies that were only available through hoisting, so these packages work with package managers that don't hoist dependencies, such as pnpm: `@remix-run/router` in `@backstage/plugin-app`, and `@babel/runtime`, `@codemirror/state` and `@codemirror/theme-one-dark` in `@backstage/plugin-scaffolder`, which `@uiw/react-codemirror` needs.
 
 #### 1.41.0
 
@@ -5484,7 +6059,7 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`5ff93bf`](https://github.com/backstage/backstage/commit/5ff93bf): Added functionality to register a Template Outputs Component in the new frontend system.
 
-### `@backstage/plugin-scaffolder-backend` (4.1.0 → [4.3.2-next.1](../../changelogs/@backstage/plugin-scaffolder-backend.md#432-next1))
+### `@backstage/plugin-scaffolder-backend` (4.1.0 → [4.3.2-next.2](../../changelogs/@backstage/plugin-scaffolder-backend.md#432-next2))
 
 #### 4.3.2-next.1
 
@@ -5651,7 +6226,13 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`1a705ca`](https://github.com/backstage/backstage/commit/1a705ca): Added `templateDryRunPermission`, which allows permission policies to control who can submit inline Software Template dry runs.
 
-### `@backstage/plugin-search` (1.7.7 → [1.8.1-next.1](../../changelogs/@backstage/plugin-search.md#181-next1))
+### `@backstage/plugin-search` (1.7.7 → [1.8.1-next.2](../../changelogs/@backstage/plugin-search.md#181-next2))
+
+#### 1.8.1-next.2
+
+##### Patch Changes
+
+- [`e1de555`](https://github.com/backstage/backstage/commit/e1de555): The default Search Lifecycle filter now loads options from catalog facets instead of hardcoding `experimental` and `production`, so only lifecycle values that exist in the catalog are offered.
 
 #### 1.8.0
 
@@ -5671,7 +6252,7 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`d421187`](https://github.com/backstage/backstage/commit/d421187): Reduced the initial app bundle size by loading page and optional UI implementations only when their extensions render.
 
-### `@backstage/plugin-search-react` (1.11.7 → [1.12.1-next.1](../../changelogs/@backstage/plugin-search-react.md#1121-next1))
+### `@backstage/plugin-search-react` (1.11.7 → [1.12.1-next.2](../../changelogs/@backstage/plugin-search-react.md#1121-next2))
 
 #### 1.12.0
 
@@ -5689,7 +6270,7 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`6c8a6b1`](https://github.com/backstage/backstage/commit/6c8a6b1): Fixed `SearchFilter.Autocomplete` with `multiple` clearing the typed text on every keystroke once a value was selected.
 
-### `@backstage/plugin-techdocs` (1.18.0 → [1.20.1-next.1](../../changelogs/@backstage/plugin-techdocs.md#1201-next1))
+### `@backstage/plugin-techdocs` (1.18.0 → [1.20.1-next.2](../../changelogs/@backstage/plugin-techdocs.md#1201-next2))
 
 #### 1.20.0
 
@@ -5785,7 +6366,7 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`279fdf6`](https://github.com/backstage/backstage/commit/279fdf6): Declared the DOM Testing Library dependency required by React Testing Library.
 
-### `@backstage/plugin-techdocs-backend` (2.2.4 → [2.4.4-next.1](../../changelogs/@backstage/plugin-techdocs-backend.md#244-next1))
+### `@backstage/plugin-techdocs-backend` (2.2.4 → [2.4.4-next.2](../../changelogs/@backstage/plugin-techdocs-backend.md#244-next2))
 
 #### 2.4.3
 
@@ -5916,7 +6497,7 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`736d84e`](https://github.com/backstage/backstage/commit/736d84e): Use locale-insensitive Unicode casing for consistent string handling across environments.
 
-### `@backstage/test-utils` (1.7.21 → [1.8.1-next.1](../../changelogs/@backstage/test-utils.md#181-next1))
+### `@backstage/test-utils` (1.7.21 → [1.8.1-next.2](../../changelogs/@backstage/test-utils.md#181-next2))
 
 #### 1.8.1-next.0
 
@@ -6091,7 +6672,13 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 - [`e5b7381`](https://github.com/backstage/backstage/commit/e5b7381): Config schemas now compile in roughly half the time, by skipping Ajv's code optimizer. The compiled validators only run a few times per process, so the optimized code never paid for itself. This speeds up backend startup, which compiles the full config schema, for example to find the secret config values to redact from logs.
 
-### `@backstage/core-app-api` (1.20.4 → [1.20.9-next.1](../../changelogs/@backstage/core-app-api.md#1209-next1))
+### `@backstage/core-app-api` (1.20.4 → [1.20.9-next.2](../../changelogs/@backstage/core-app-api.md#1209-next2))
+
+#### 1.20.9-next.2
+
+##### Patch Changes
+
+- [`bc202d5`](https://github.com/backstage/backstage/commit/bc202d5): Fixed published type declarations that imported packages not declared as dependencies, which could fail to resolve with package managers that don't hoist dependencies, such as pnpm.
 
 #### 1.20.9-next.1
 
@@ -6166,28 +6753,19 @@ verify-patches` to validate Yarn patch references, local patch files,
 
 ## Excluded dependency updates
 
-- `@backstage/cli-module-config` (0.1.6 → [0.1.10-next.0](../../changelogs/@backstage/cli-module-config.md#0110-next0))
-- `@backstage/cli-module-github` (0.1.4 → [0.1.7-next.0](../../changelogs/@backstage/cli-module-github.md#017-next0))
-- `@backstage/cli-module-lint` (0.1.5 → [0.1.8-next.0](../../changelogs/@backstage/cli-module-lint.md#018-next0))
-- `@backstage/cli-module-translations` (0.1.4 → [0.1.7-next.0](../../changelogs/@backstage/cli-module-translations.md#017-next0))
+- `@backstage/cli-module-config` (0.1.6 → [0.1.10-next.1](../../changelogs/@backstage/cli-module-config.md#0110-next1))
+- `@backstage/cli-module-github` (0.1.4 → [0.1.7-next.1](../../changelogs/@backstage/cli-module-github.md#017-next1))
+- `@backstage/cli-module-translations` (0.1.4 → [0.1.7-next.1](../../changelogs/@backstage/cli-module-translations.md#017-next1))
 - `@backstage/plugin-app-node` (0.1.48 → [0.1.52-next.0](../../changelogs/@backstage/plugin-app-node.md#0152-next0))
-- `@backstage/plugin-auth-backend-module-bitbucket-provider` (0.3.18 → [0.3.22-next.0](../../changelogs/@backstage/plugin-auth-backend-module-bitbucket-provider.md#0322-next0))
-- `@backstage/plugin-auth-backend-module-bitbucket-server-provider` (0.2.18 → [0.2.22-next.0](../../changelogs/@backstage/plugin-auth-backend-module-bitbucket-server-provider.md#0222-next0))
-- `@backstage/plugin-auth-backend-module-gitlab-provider` (0.4.6 → [0.4.10-next.0](../../changelogs/@backstage/plugin-auth-backend-module-gitlab-provider.md#0410-next0))
-- `@backstage/plugin-auth-backend-module-google-provider` (0.3.18 → [0.3.22-next.0](../../changelogs/@backstage/plugin-auth-backend-module-google-provider.md#0322-next0))
-- `@backstage/plugin-auth-backend-module-oauth2-provider` (0.4.18 → [0.4.22-next.0](../../changelogs/@backstage/plugin-auth-backend-module-oauth2-provider.md#0422-next0))
-- `@backstage/plugin-auth-backend-module-okta-provider` (0.2.18 → [0.2.22-next.0](../../changelogs/@backstage/plugin-auth-backend-module-okta-provider.md#0222-next0))
-- `@backstage/plugin-auth-backend-module-onelogin-provider` (0.3.18 → [0.3.22-next.0](../../changelogs/@backstage/plugin-auth-backend-module-onelogin-provider.md#0322-next0))
-- `@backstage/plugin-auth-backend-module-openshift-provider` (0.1.10 → [0.1.14-next.0](../../changelogs/@backstage/plugin-auth-backend-module-openshift-provider.md#0114-next0))
-- `@backstage/plugin-catalog-backend-module-backstage-openapi` (0.5.17 → [0.5.21-next.0](../../changelogs/@backstage/plugin-catalog-backend-module-backstage-openapi.md#0521-next0))
-- `@backstage/plugin-catalog-backend-module-gcp` (0.3.22 → [0.3.26-next.0](../../changelogs/@backstage/plugin-catalog-backend-module-gcp.md#0326-next0))
-- `@backstage/plugin-catalog-backend-module-gerrit` (0.3.17 → [0.3.21-next.1](../../changelogs/@backstage/plugin-catalog-backend-module-gerrit.md#0321-next1))
-- `@backstage/plugin-catalog-backend-module-gitlab-org` (0.2.24 → [0.2.28-next.0](../../changelogs/@backstage/plugin-catalog-backend-module-gitlab-org.md#0228-next0))
+- `@backstage/plugin-catalog-backend-module-backstage-openapi` (0.5.17 → [0.5.21-next.1](../../changelogs/@backstage/plugin-catalog-backend-module-backstage-openapi.md#0521-next1))
+- `@backstage/plugin-catalog-backend-module-gcp` (0.3.22 → [0.3.26-next.1](../../changelogs/@backstage/plugin-catalog-backend-module-gcp.md#0326-next1))
+- `@backstage/plugin-catalog-backend-module-gerrit` (0.3.17 → [0.3.21-next.2](../../changelogs/@backstage/plugin-catalog-backend-module-gerrit.md#0321-next2))
+- `@backstage/plugin-catalog-backend-module-gitlab-org` (0.2.24 → [0.2.28-next.1](../../changelogs/@backstage/plugin-catalog-backend-module-gitlab-org.md#0228-next1))
 - `@backstage/plugin-catalog-backend-module-logs` (0.1.25 → [0.1.29-next.0](../../changelogs/@backstage/plugin-catalog-backend-module-logs.md#0129-next0))
-- `@backstage/plugin-catalog-backend-module-msgraph-incremental` (0.1.3 → [0.1.7-next.0](../../changelogs/@backstage/plugin-catalog-backend-module-msgraph-incremental.md#017-next0))
-- `@backstage/plugin-catalog-backend-module-openapi` (0.2.25 → [0.2.29-next.1](../../changelogs/@backstage/plugin-catalog-backend-module-openapi.md#0229-next1))
-- `@backstage/plugin-catalog-backend-module-scaffolder-entity-model` (0.2.23 → [0.2.27-next.0](../../changelogs/@backstage/plugin-catalog-backend-module-scaffolder-entity-model.md#0227-next0))
-- `@backstage/plugin-catalog-node` (2.2.4 → [3.0.1-next.0](../../changelogs/@backstage/plugin-catalog-node.md#301-next0))
+- `@backstage/plugin-catalog-backend-module-msgraph-incremental` (0.1.3 → [0.1.7-next.1](../../changelogs/@backstage/plugin-catalog-backend-module-msgraph-incremental.md#017-next1))
+- `@backstage/plugin-catalog-backend-module-openapi` (0.2.25 → [0.2.29-next.2](../../changelogs/@backstage/plugin-catalog-backend-module-openapi.md#0229-next2))
+- `@backstage/plugin-catalog-backend-module-scaffolder-entity-model` (0.2.23 → [0.2.27-next.1](../../changelogs/@backstage/plugin-catalog-backend-module-scaffolder-entity-model.md#0227-next1))
+- `@backstage/plugin-catalog-node` (2.2.4 → [4.0.0-next.1](../../changelogs/@backstage/plugin-catalog-node.md#400-next1))
 - `@backstage/plugin-catalog-unprocessed-entities-common` (0.0.16 → [0.0.19](../../changelogs/@backstage/plugin-catalog-unprocessed-entities-common.md#0019))
 - `@backstage/plugin-devtools-backend` (0.5.20 → [0.5.24-next.0](../../changelogs/@backstage/plugin-devtools-backend.md#0524-next0))
 - `@backstage/plugin-devtools-common` (0.1.25 → [0.1.28](../../changelogs/@backstage/plugin-devtools-common.md#0128))
@@ -6199,17 +6777,15 @@ verify-patches` to validate Yarn patch references, local patch files,
 - `@backstage/plugin-events-backend-test-utils` (0.1.58 → [0.1.62-next.0](../../changelogs/@backstage/plugin-events-backend-test-utils.md#0162-next0))
 - `@backstage/plugin-gateway-backend` (1.1.8 → [1.1.12-next.0](../../changelogs/@backstage/plugin-gateway-backend.md#1112-next0))
 - `@backstage/plugin-notifications-common` (0.2.3 → [0.2.6](../../changelogs/@backstage/plugin-notifications-common.md#026))
-- `@backstage/plugin-permission-backend` (0.7.15 → [0.7.19-next.0](../../changelogs/@backstage/plugin-permission-backend.md#0719-next0))
-- `@backstage/plugin-permission-backend-module-allow-all-policy` (0.2.22 → [0.2.26-next.0](../../changelogs/@backstage/plugin-permission-backend-module-allow-all-policy.md#0226-next0))
+- `@backstage/plugin-permission-backend` (0.7.15 → [0.7.19-next.1](../../changelogs/@backstage/plugin-permission-backend.md#0719-next1))
+- `@backstage/plugin-permission-backend-module-allow-all-policy` (0.2.22 → [0.2.26-next.1](../../changelogs/@backstage/plugin-permission-backend-module-allow-all-policy.md#0226-next1))
 - `@backstage/plugin-permission-common` (0.9.10 → [0.9.13](../../changelogs/@backstage/plugin-permission-common.md#0913))
 - `@backstage/plugin-permission-node` (0.11.3 → [0.11.7-next.0](../../changelogs/@backstage/plugin-permission-node.md#0117-next0))
 - `@backstage/plugin-proxy-node` (0.1.18 → [0.1.22-next.0](../../changelogs/@backstage/plugin-proxy-node.md#0122-next0))
-- `@backstage/plugin-scaffolder-backend-module-cookiecutter` (0.3.26 → [0.3.30-next.1](../../changelogs/@backstage/plugin-scaffolder-backend-module-cookiecutter.md#0330-next1))
-- `@backstage/plugin-scaffolder-backend-module-gerrit` (0.2.24 → [0.2.28-next.1](../../changelogs/@backstage/plugin-scaffolder-backend-module-gerrit.md#0228-next1))
-- `@backstage/plugin-scaffolder-backend-module-gitea` (0.2.24 → [0.2.28-next.1](../../changelogs/@backstage/plugin-scaffolder-backend-module-gitea.md#0228-next1))
-- `@backstage/plugin-scaffolder-backend-module-notifications` (0.1.25 → [0.1.29-next.0](../../changelogs/@backstage/plugin-scaffolder-backend-module-notifications.md#0129-next0))
-- `@backstage/plugin-scaffolder-backend-module-rails` (0.5.24 → [0.5.28-next.1](../../changelogs/@backstage/plugin-scaffolder-backend-module-rails.md#0528-next1))
-- `@backstage/plugin-scaffolder-backend-module-yeoman` (0.4.25 → [0.4.29-next.0](../../changelogs/@backstage/plugin-scaffolder-backend-module-yeoman.md#0429-next0))
+- `@backstage/plugin-scaffolder-backend-module-gerrit` (0.2.24 → [0.2.28-next.2](../../changelogs/@backstage/plugin-scaffolder-backend-module-gerrit.md#0228-next2))
+- `@backstage/plugin-scaffolder-backend-module-gitea` (0.2.24 → [0.2.28-next.2](../../changelogs/@backstage/plugin-scaffolder-backend-module-gitea.md#0228-next2))
+- `@backstage/plugin-scaffolder-backend-module-notifications` (0.1.25 → [0.1.29-next.1](../../changelogs/@backstage/plugin-scaffolder-backend-module-notifications.md#0129-next1))
+- `@backstage/plugin-scaffolder-backend-module-rails` (0.5.24 → [0.5.28-next.2](../../changelogs/@backstage/plugin-scaffolder-backend-module-rails.md#0528-next2))
 - `@backstage/plugin-search-backend-module-stack-overflow-collator` (0.3.23 → [0.3.27-next.0](../../changelogs/@backstage/plugin-search-backend-module-stack-overflow-collator.md#0327-next0))
 - `@backstage/plugin-search-common` (1.2.24 → [1.2.27](../../changelogs/@backstage/plugin-search-common.md#1227))
 - `@backstage/plugin-signals-node` (0.2.4 → [0.2.8-next.0](../../changelogs/@backstage/plugin-signals-node.md#028-next0))
